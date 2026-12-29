@@ -23,7 +23,7 @@ nav .b{display:flex;align-items:center;gap:8px}nav .b svg{width:18px;height:18px
 .glow{position:absolute;left:0;right:0;top:-6%;height:58%;background:radial-gradient(closest-side,#7dff9ab3,#5cf58655 55%,#5cf58600);filter:blur(14px);animation:glow 4s ease-in-out infinite}
 .island{filter:drop-shadow(0 0 10px #6dff9026)}@keyframes glow{50%{opacity:.6}}
 #cat{filter:drop-shadow(0 0 7px #7fd0ff66);position:absolute;left:-16%;bottom:-8%;width:66%;aspect-ratio:1;cursor:pointer;z-index:2}
-#hint{position:absolute;left:-16%;bottom:-30px;width:66%;text-align:center;font-size:14px;color:#9fc3e8}
+#hint{display:none}
 @keyframes float{50%{transform:translateY(-14px)}}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.isle,.glow{animation:none}}
@@ -33,7 +33,6 @@ nav .b{display:flex;align-items:center;gap:8px}nav .b svg{width:18px;height:18px
 <main>
 <section class="left">
 <h1><span class="logobox"><img class="logo" src="logo.png" alt="Кипятильник"><img class="frost" src="logo_frost.png" alt=""><img class="moss" src="logo_moss.png" alt=""></span></h1>
-<p>Присоединяйся к нам</p>
 <button class="b play" disabled>Играть · скоро</button>
 <div class="social">
 <a class="b" href="https://discord.gg/DsSb9G87R" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 3 7 1 17l5 3 2-3h8l2 3 5-3-2-10-4-2-1 2H8zm1.5 6a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4zm7 0a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4z" fill-rule="evenodd"/></svg>Discord</a>
