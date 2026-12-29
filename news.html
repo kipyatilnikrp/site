@@ -14,7 +14,7 @@ time{display:block;text-align:right;margin-top:10px;font-size:13px;color:#9fc3e8
 (function(){var box=document.getElementById('list'),seen=0;try{seen=+localStorage.getItem('kip-news-time')||0}catch(e){}
 function get(f){return fetch(f,{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
 Promise.all([get('news.json'),get('posts.json')]).then(function(l){
- var list=l[0].concat(l[1]).sort(function(a,b){return Date.parse(b.date)-Date.parse(a.date)});box.textContent='';
+ var list=l[0].concat(l[1]).filter(function(p){return Date.parse(p.date)<=Date.now()}).sort(function(a,b){return Date.parse(b.date)-Date.parse(a.date)});box.textContent='';
  if(!list.length){box.textContent='Пока новостей нет.';return}
  var fmt=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
  list.forEach(function(p){var a=document.createElement('article');

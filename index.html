@@ -43,4 +43,4 @@ nav .b{display:flex;align-items:center;gap:8px}nav .b svg{width:18px;height:18px
 <script src="fx.js"></script>
 <script>function get(f){return fetch(f,{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
 Promise.all([get('news.json'),get('posts.json')]).then(function(l){var seen=0;try{seen=+localStorage.getItem('kip-news-time')||0}catch(e){}
-if(l[0].concat(l[1]).some(function(x){return Date.parse(x.date)>seen})){var b=document.getElementById('newsbtn');b.classList.add('new');b.title='Есть новые новости'}});</script></body></html>
+if(l[0].concat(l[1]).some(function(x){var d=Date.parse(x.date);return d>seen&&d<=Date.now()})){var b=document.getElementById('newsbtn');b.classList.add('new');b.title='Есть новые новости'}});</script></body></html>

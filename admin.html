@@ -1,25 +1,37 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Кипятильник — админ-панель</title>
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:20px 16px 60px;background:#0a1428;color:#eaf6ff;font:16px/1.5 system-ui,sans-serif}
-.card{background:#12233f;border:1px solid #2c4a73;border-radius:14px;padding:16px;margin:14px 0}input,textarea,button{font:inherit;color:inherit;background:#0e1b31;border:1px solid #2c4a73;border-radius:10px;padding:10px;width:100%;margin:6px 0}
+.card{background:#12233f;border:1px solid #2c4a73;border-radius:14px;padding:16px;margin:14px 0}select,input[type=checkbox]{width:auto}select,input,textarea,button{font:inherit;color:inherit;background:#0e1b31;border:1px solid #2c4a73;border-radius:10px;padding:10px;width:100%;margin:6px 0}
 button{cursor:pointer;background:#1b355c}button.main{background:linear-gradient(#7fd0ff,#3b8fe0);color:#06213d;font-weight:700;border:0}button:disabled{opacity:.5}
-.row{display:flex;gap:8px}img{max-width:100%;border-radius:10px}a{color:#7fd0ff}.text{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#9fc3e8}#msg{position:sticky;bottom:8px;background:#1b355c;border-radius:10px;padding:10px 14px}#msg:empty{display:none}[hidden]{display:none!important}</style></head><body>
+.row{display:flex;gap:8px}nav button.on{border-color:#7fd0ff;box-shadow:0 0 10px #5ad1ff66}input[type=checkbox]{margin-right:8px}label{display:block;margin:8px 0}img{max-width:100%;border-radius:10px}a{color:#7fd0ff}.text{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#9fc3e8}#msg{position:sticky;bottom:8px;background:#1b355c;border-radius:10px;padding:10px 14px}#msg:empty{display:none}[hidden]{display:none!important}</style></head><body>
 <a href="news.html">← К новостям</a><h1>Админ-панель</h1>
 <form class="card" id="login"><p>Вставьте ключ доступа GitHub (токен). Он хранится только в этом браузере.</p>
 <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required><button class="main">Войти</button>
-<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать ключ</a>: репозиторий только KIPRP, право Contents — Read and write.</p></form>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать ключ</a>: владелец (Resource owner) kipyatilnikrp, репозиторий только site, право Contents — Read and write.</p></form>
 <div id="panel" hidden>
+<nav class="row"><button type="button" data-tab="t-news">Новости</button><button type="button" data-tab="t-look">Оформление</button><button type="button" data-tab="t-text">Тексты</button><button type="button" data-tab="t-pack">Сборка</button></nav>
+<div class="tab" id="t-news">
 <form class="card" id="form"><b id="title">Новый пост</b><textarea id="text" rows="6" placeholder="Текст новости"></textarea>
-<input id="photo" type="file" accept="image/*"><button class="main" id="send">Опубликовать</button><button type="button" id="cancel" hidden>Отменить изменение</button></form>
-<div id="posts"></div><button id="out">Выйти (забыть ключ)</button></div>
+<input id="photo" type="file" accept="image/*"><label><small>Когда опубликовать (пусто — сейчас)</small><input id="when" type="datetime-local"></label><button class="main" id="send">Опубликовать</button><button type="button" id="cancel" hidden>Отменить изменение</button></form>
+<div id="posts"></div></div>
+<div class="tab" id="t-look" hidden><div class="card">
+<label><input type="checkbox" id="winter"> Зимнее оформление (снег, морозное название)</label><br><label><input type="checkbox" id="glow"> Зелёное свечение вокруг картинки</label>
+<label><small>Картинка справа на главной</small><input type="file" id="f-hero" accept="image/*"></label>
+<label><small>Название «Кипятильник», обычное (PNG с прозрачным фоном)</small><input type="file" id="f-logo" accept="image/*"></label>
+<label><small>Название зимнее</small><input type="file" id="f-logoWinter" accept="image/*"></label>
+<button class="main" id="savelook" type="button">Сохранить оформление</button><button id="reset" type="button">Вернуть стандартные картинки</button></div></div>
+<div class="tab" id="t-text" hidden><div class="card"><select id="page"><option value="index">Главная</option><option value="news">Новости</option><option value="build">Сборка</option><option value="respack">Ресурспак</option></select>
+<small>Измените нужные строки и нажмите «Сохранить». Пустое поле вернёт исходный текст.</small><div id="texts"></div><button class="main" id="savetext" type="button">Сохранить тексты</button></div></div>
+<div class="tab" id="t-pack" hidden><div class="card"><p>Выберите новый файл сборки (.mrpack из Modrinth App). Список модов и zip обновятся сами за несколько минут.</p>
+<input type="file" id="pack" accept=".mrpack"><button class="main" id="savepack" type="button">Заменить сборку</button></div></div><button id="out">Выйти (забыть ключ)</button></div>
 <p id="msg" role="status"></p>
 <script>
 (function(){
-var REPO='https://api.github.com/repos/turttleus-design/KIPRP',$=function(i){return document.getElementById(i)},token='',posts=[],editing=null,busy=false;
+var REPO='https://api.github.com/repos/kipyatilnikrp/site',$=function(i){return document.getElementById(i)},token='',posts=[],editing=null,busy=false;
 try{token=localStorage.getItem('kip-token')||''}catch(e){}
 function say(t){$('msg').textContent=t}
 function api(path,opt){opt=opt||{};opt.cache='no-store';opt.headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
  return fetch(REPO+path,opt).then(function(r){if(r.ok)return r.json();var e=new Error(r.status);e.status=r.status;throw e})}
-function why(e){return e.status===401?'Ключ неверный или просрочен.':e.status===403||e.status===404?'У ключа нет доступа к KIPRP или права Contents: Read and write.':e.status===409?'Файл только что изменился, попробуйте ещё раз.':'Не получилось ('+(e.status||'нет связи')+').'}
+function why(e){return e.status===401?'Ключ неверный или просрочен.':e.status===403||e.status===404?'У ключа нет доступа к site или права Contents: Read and write.':e.status===409?'Файл только что изменился, попробуйте ещё раз.':'Не получилось ('+(e.status||'нет связи')+').'}
 function b64(s){var u=new TextEncoder().encode(s),o='';for(var i=0;i<u.length;i++)o+=String.fromCharCode(u[i]);return btoa(o)}
 function unb64(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),function(c){return c.charCodeAt(0)}))}
 function load(){return api('/contents/posts.json').then(function(f){return{list:JSON.parse(unb64(f.content)),sha:f.sha}}).catch(function(e){if(e.status===404)return{list:[]};throw e})}
@@ -32,28 +44,64 @@ function shrink(file){return new Promise(function(ok,no){var i=new Image(),u=URL
 function reset(){editing=null;$('form').reset();$('title').textContent='Новый пост';$('send').textContent='Опубликовать';$('cancel').hidden=true}
 function lock(v){busy=v;document.querySelectorAll('button').forEach(function(b){b.disabled=v})}
 function render(){var box=$('posts');box.textContent='';posts.forEach(function(p){var d=document.createElement('div');d.className='card';
- var s=document.createElement('small');s.textContent=new Date(p.date).toLocaleString('ru-RU');d.appendChild(s);
- (p.images||[]).forEach(function(src){var i=new Image();i.src='https://raw.githubusercontent.com/turttleus-design/KIPRP/main/'+src;d.appendChild(i)});
+ var s=document.createElement('small');s.textContent=(Date.parse(p.date)>Date.now()?'⏳ Выйдет ':'')+new Date(p.date).toLocaleString('ru-RU');d.appendChild(s);
+ (p.images||[]).forEach(function(src){var i=new Image();i.src='https://raw.githubusercontent.com/kipyatilnikrp/site/main/'+src;d.appendChild(i)});
  var t=document.createElement('div');t.className='text';t.textContent=p.text;d.appendChild(t);
  var row=document.createElement('div');row.className='row';
- var e=document.createElement('button');e.textContent='Изменить';e.onclick=function(){editing=p.id;$('text').value=p.text;$('title').textContent='Изменение поста';$('send').textContent='Сохранить';$('cancel').hidden=false;$('form').scrollIntoView()};
+ var e=document.createElement('button');e.textContent='Изменить';e.onclick=function(){editing=p.id;$('text').value=p.text;var d=new Date(p.date);$('when').value=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);$('title').textContent='Изменение поста';$('send').textContent='Сохранить';$('cancel').hidden=false;$('form').scrollIntoView()};
  var x=document.createElement('button'),sure=false;x.textContent='Удалить';x.onclick=function(){if(!sure){sure=true;x.textContent='Точно удалить?';setTimeout(function(){sure=false;x.textContent='Удалить'},4000);return}
   lock(true);say('Удаляю…');change(function(l){return l.filter(function(q){return q.id!==p.id})},'удалить новость').then(function(){return removeImages(p.images)}).then(function(){say('Удалено. На сайте пропадёт через 1–2 минуты.')}).catch(function(err){say(why(err))}).then(function(){lock(false)})};
  row.appendChild(e);row.appendChild(x);d.appendChild(row);box.appendChild(d)})}
-function enter(){say('Проверяю ключ…');return api('').then(function(){return load()}).then(function(f){posts=f.list;render();$('login').hidden=true;$('panel').hidden=false;say('');try{localStorage.setItem('kip-token',token)}catch(e){}}).catch(function(e){say(why(e))})}
+function enter(){say('Проверяю ключ…');return api('').then(function(){return load()}).then(function(f){posts=f.list;render();openTab('t-news');loadLook();$('login').hidden=true;$('panel').hidden=false;say('');try{localStorage.setItem('kip-token',token)}catch(e){}}).catch(function(e){say(why(e))})}
 $('login').onsubmit=function(e){e.preventDefault();token=$('token').value.trim();enter()};
 $('out').onclick=function(){try{localStorage.removeItem('kip-token')}catch(e){}location.reload()};
 $('cancel').onclick=reset;
 $('form').onsubmit=function(e){e.preventDefault();if(busy)return;var text=$('text').value.trim(),file=$('photo').files[0];
+ var when=$('when').value?new Date($('when').value).toISOString():null;
  var old=posts.filter(function(p){return p.id===editing})[0];
  if(!text&&!file&&!(old&&old.images.length))return say('Напишите текст или выберите картинку.');
  lock(true);say('Публикую…');var id=editing||Date.now(),path=null;
  (file?shrink(file).then(function(data){path='posts/'+Date.now()+'.jpg';return put(path,data,'картинка новости')}):Promise.resolve()).then(function(){
   return change(function(list){var was=list.filter(function(p){return p.id===id})[0];
-   var post={id:id,date:was?was.date:new Date().toISOString(),text:text,images:path?[path]:was?was.images:[]};
+   var post={id:id,date:when||(was?was.date:new Date().toISOString()),text:text,images:path?[path]:was?was.images:[]};
    return was?list.map(function(p){return p.id===id?post:p}):[post].concat(list)},editing?'изменить новость':'новая новость')
  }).then(function(){var drop=path&&old?old.images:[];reset();return removeImages(drop)}).then(function(){say('Готово! На сайте появится через 1–2 минуты, нажимать ничего не нужно.')})
   .catch(function(err){say(err.message==='img'?'Эту картинку открыть не получилось.':why(err))}).then(function(){lock(false)})};
+/* вкладки */
+function openTab(id){document.querySelectorAll('.tab').forEach(function(t){t.hidden=t.id!==id});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===id)});if(id==='t-text')loadTexts()}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){openTab(b.dataset.tab)}});
+/* настройки сайта лежат в site.json */
+function settings(){return api('/contents/site.json').then(function(f){return{data:JSON.parse(unb64(f.content)),sha:f.sha}}).catch(function(e){if(e.status===404)return{data:{}};throw e})}
+function save(fn){return settings().then(function(f){fn(f.data);return put('site.json',b64(JSON.stringify(f.data,null,1)),'настройки сайта',f.sha)})}
+function job(promise){lock(true);say('Сохраняю…');promise.then(function(){say('Сохранено. На сайте появится через 1–2 минуты.')}).catch(function(e){say(e.message==='img'?'Эту картинку открыть не получилось.':why(e))}).then(function(){lock(false)})}
+function loadLook(){settings().then(function(f){$('winter').checked=f.data.winter!==false;$('glow').checked=f.data.glow!==false}).catch(function(e){say(why(e))})}
+function png(file){return new Promise(function(ok,no){var i=new Image(),u=URL.createObjectURL(file);i.onload=function(){var k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/png').split(',')[1])};i.onerror=function(){no(new Error('img'))};i.src=u})}
+$('savelook').onclick=function(){var paths={};
+ job(['hero','logo','logoWinter'].reduce(function(chain,key){var file=$('f-'+key).files[0];if(!file)return chain;
+   return chain.then(function(){return png(file)}).then(function(data){var path='custom/'+key+'-'+Date.now()+'.png';return put(path,data,'новая картинка').then(function(){paths[key]=path})})},Promise.resolve())
+  .then(function(){return save(function(s){s.winter=$('winter').checked;s.glow=$('glow').checked;Object.assign(s,paths)})})
+  .then(function(){['hero','logo','logoWinter'].forEach(function(k){$('f-'+k).value=''})}))};
+$('reset').onclick=function(){job(save(function(s){delete s.hero;delete s.logo;delete s.logoWinter}))};
+/* тексты: берём строки прямо из страницы */
+var textRun=0;
+function loadTexts(){var page=$('page').value,box=$('texts'),run=++textRun;box.textContent='Загружаю…';$('savetext').disabled=true;
+ Promise.all([fetch(page+'.html',{cache:'no-store'}).then(function(r){return r.text()}),settings(),page==='build'?fetch('mods.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}):{}]).then(function(res){
+  if(run!==textRun)return;
+  var doc=new DOMParser().parseFromString(res[0],'text/html'),map=(res[1].data.texts||{})[page]||{},list=[],seen=new Set(),n,w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
+  function add(t){if(t&&/[A-Za-zА-Яа-яЁё]/.test(t)&&!seen.has(t)){seen.add(t);list.push(t)}}
+  while(n=w.nextNode())if(!n.parentElement.closest('script,style,li[data-name],svg'))add(n.data.trim());
+  Object.values(res[2]).forEach(function(m){add((m.d||'').trim())});
+  box.textContent='';list.forEach(function(t){var a=document.createElement('textarea');a.rows=Math.min(4,1+Math.floor(t.length/60));a.dataset.original=t;a.value=map[t]!==undefined?map[t]:t;box.appendChild(a)});
+  $('savetext').disabled=false}).catch(function(){box.textContent='Не получилось загрузить тексты.'})}
+$('page').onchange=loadTexts;
+$('savetext').onclick=function(){var page=$('page').value,map={};document.querySelectorAll('#texts textarea').forEach(function(a){var v=a.value.trim();if(v&&v!==a.dataset.original)map[a.dataset.original]=v});
+ job(save(function(s){s.texts=s.texts||{};s.texts[page]=map}))};
+/* сборка */
+$('savepack').onclick=function(){var file=$('pack').files[0];if(!file)return say('Выберите файл .mrpack.');
+ if(!/\.mrpack$/i.test(file.name))return say('Нужен файл .mrpack.');
+ if(file.size>20e6)return say('Файл больше 20 МБ: скорее всего, внутри лишние архивы. Уберите их и экспортируйте сборку заново.');
+ job(new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1])};r.onerror=no;r.readAsDataURL(file)}).then(function(data){
+  return api('/contents/KIPRP.mrpack').catch(function(e){if(e.status===404)return{};throw e}).then(function(f){return put('KIPRP.mrpack',data,'новая сборка',f.sha)})}).then(function(){$('pack').value=''}))};
 if(token)enter();
 })();
 </script></body></html>

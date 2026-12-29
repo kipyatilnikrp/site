@@ -16,7 +16,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}summary{cursor:pointer}.dl{display:flex;gap:10px;flex-wrap:wrap}</style></head>
 <body data-nobubbles><canvas id="fx" aria-hidden="true"></canvas>
 <div class="top"><a class="b" href="index.html">← На главную</a><button class="b" id="mode" type="button"></button></div>
-<h1>Сборка сервера</h1><p>Minecraft 26.2 · Fabric · 41 модов. Наведите на мод, чтобы узнать о нём, нажмите, чтобы открыть Modrinth.</p>
+<h1>Сборка сервера</h1><p>Minecraft 26.2 · Fabric · модов: <span id="count">41</span>. Наведите на мод, чтобы узнать о нём, нажмите, чтобы открыть Modrinth.</p>
 <div class="dl"><a class="b get" data-file="KIPRP.mrpack">Скачать .mrpack</a><a class="b get" data-file="KIPRP-mods.zip">Скачать .zip с модами</a></div>
 <details><summary>Как установить</summary><p><b>Способ 1, .mrpack (проще).</b> В Modrinth App нажмите «+», выберите импорт из файла, укажите KIPRP.mrpack и запустите сборку.</p>
 <p><b>Способ 2, .zip.</b> Установите Fabric для Minecraft 26.2 (загрузчик 0.20.1 или новее). Распакуйте все моды из архива в папку <b>.minecraft\mods</b>.</p></details>
@@ -41,19 +41,29 @@ function show(btn){clearTimeout(timer);if(cur&&cur!==btn)cur.classList.remove('o
  pop.style.left=x+'px';pop.style.top=y+'px'}
 function hide(){pop.hidden=true;if(cur)cur.classList.remove('on');cur=null}
 function open_(btn){var m=MODS[btn.dataset.id];window.open(m.p&&m.p.slug?'https://modrinth.com/mod/'+m.p.slug:'https://modrinth.com/mods?q='+encodeURIComponent(m.n),'_blank','noopener')}
-document.querySelectorAll('.mod').forEach(function(b){var touch=false,was=false;
+function bind(){document.querySelectorAll('.mod').forEach(function(b){var touch=false,was=false;
  b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(b)});
  b.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});
  /* на телефоне: первое нажатие показывает описание, второе открывает Modrinth */
  b.addEventListener('pointerdown',function(e){touch=e.pointerType==='touch';was=cur===b&&!pop.hidden});
- b.addEventListener('click',function(){if(touch&&!was)show(b);else open_(b);touch=false})});
+ b.addEventListener('click',function(){if(touch&&!was)show(b);else open_(b);touch=false})});}
+bind();
 addEventListener('click',function(e){if(!e.target.closest('.mod'))hide()});addEventListener('keydown',function(e){if(e.key==='Escape')hide()});addEventListener('scroll',hide,{passive:true});
-var hashes=Object.keys(MODS).map(function(k){return MODS[k].h});
+function modrinth(){var hashes=Object.keys(MODS).map(function(k){return MODS[k].h});
 function json(r){if(!r.ok)throw r.status;return r.json()}
 fetch(API+'version_files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hashes:hashes,algorithm:'sha1'})}).then(json).then(function(v){
  var ids=Object.keys(v).map(function(h){return v[h].project_id});
  return fetch(API+'projects?ids='+encodeURIComponent(JSON.stringify(ids))).then(json).then(function(list){
   var by={};list.forEach(function(p){by[p.id]=p});Object.keys(MODS).forEach(function(k){var m=MODS[k];if(v[m.h])m.p=by[v[m.h].project_id]});
-  if(cur&&!pop.hidden)show(cur)})}).catch(function(e){console.warn('Modrinth недоступен',e)});
+  if(cur&&!pop.hidden)show(cur)})}).catch(function(e){console.warn('Modrinth недоступен',e)})}
+var ORDER=['Производительность','Общение','Графика','Карты и поиск игроков','Удобства','Другие','Библиотеки (нужны другим модам)'];
+function render(data){MODS=data;hide();[].forEach.call(document.querySelectorAll('section'),function(s){s.remove()});
+ ORDER.forEach(function(g){var ids=Object.keys(data).filter(function(k){return data[k].g===g});if(!ids.length)return;
+  var s=document.createElement('section'),h=document.createElement('h2'),n=document.createElement('small'),ul=document.createElement('ul');
+  h.append(g+' ',n);n.textContent=ids.length;s.append(h,ul);
+  ids.forEach(function(id){var li=document.createElement('li'),b=document.createElement('button'),i=new Image();b.type='button';b.className='mod';b.dataset.id=id;i.src=data[id].i;i.alt='';b.append(i,data[id].n);li.appendChild(b);ul.appendChild(li)});
+  document.body.insertBefore(s,pop)});
+ $('count').textContent=Object.keys(data).length;bind()}
+fetch('mods.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){}).then(modrinth);
 })();
 </script></body></html>

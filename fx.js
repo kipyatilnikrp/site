@@ -26,6 +26,7 @@ for(i=0;i<46;i++)B.push({x:Math.random(),y:Math.random(),v:.5+Math.random()*1.4,
 addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
 addEventListener('resize',size);addEventListener('load',size);
 if(btn)btn.onclick=function(){set(!winter)};
+addEventListener('kipoff',function(){winter=false});
 size();set(winter);
 (function tick(t){t=t||0;x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;
  if(winter){var H=c.height+12;x.globalAlpha=.85;if(dirty)measure();
@@ -38,4 +39,21 @@ size();set(winter);
    if(d<110)b.dx+=(ux<0?-1:1)*(110-d)*.03;b.dx*=.95;
    x.globalAlpha=.12+.5*Math.max(0,Math.min(1,b.y*1.3));x.strokeStyle='#8fd8ff';x.lineWidth=2;x.strokeRect(px,py,b.s,b.s);x.fillStyle='#d9f4ff';x.fillRect(px+3,py+3,Math.max(2,b.s/4),Math.max(2,b.s/4))})}
  x.globalAlpha=1;requestAnimationFrame(tick)})();
+})();
+
+/* настройки из админ-панели: тексты, картинки, зимнее оформление */
+(function(){
+var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+fetch('site.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(s){
+ var h=document.documentElement;
+ if(s.winter===false){h.classList.remove('winter');dispatchEvent(new CustomEvent('kipoff'));var m=document.getElementById('mode');if(m)m.style.display='none'}
+ var one=function(q,src){var e=document.querySelector(q);if(e&&src)e.src=src};
+ one('img.logo',s.logo);one('img.frost',s.logoWinter||s.logo);one('img.island',s.hero);
+ var g=document.querySelector('.glow');if(g&&s.glow===false){g.style.display='none';var i=document.querySelector('.island');if(i)i.style.filter='none'}
+ var map=(s.texts||{})[page]; if(!map)return;
+ function swap(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){if(n.parentElement.closest('script,style,li[data-name]'))continue;var t=n.data.trim();
+   if(Object.prototype.hasOwnProperty.call(map,t)&&map[t]!==t)n.data=n.data.replace(t,function(){return map[t]})}}
+ swap();new MutationObserver(swap).observe(document.body,{childList:true,subtree:true,characterData:true});
+}).catch(function(){});
 })();
