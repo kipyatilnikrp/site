@@ -17,15 +17,19 @@ html:not(.winter) .logobox:hover .moss{opacity:1;transition:opacity 2.5s}
 p{color:#9fc3e8}.play{display:block;width:280px;max-width:100%;margin:22px auto;padding:14px;font-weight:700;font-size:18px;background:linear-gradient(#7fd0ff,#3b8fe0);color:#06213d;border:0}
 .social{display:flex;gap:14px;justify-content:center;margin-top:34px}.social a{display:flex;align-items:center;gap:8px}.social svg{width:22px;height:22px;fill:currentColor}
 .stage{position:relative;width:100%;max-width:580px;aspect-ratio:1;margin:0 auto}
-.island{position:absolute;right:0;top:0;height:86%;max-width:80%;object-fit:contain;animation:float 7s ease-in-out infinite}
-#cat{position:absolute;left:-2%;bottom:0;width:58%;aspect-ratio:1;cursor:pointer;z-index:2}
-#hint{position:absolute;left:0;bottom:-18px;width:58%;text-align:center;font-size:14px;color:#9fc3e8}
+nav .b{display:flex;align-items:center;gap:8px}nav .b svg{width:18px;height:18px}
+.isle{position:absolute;right:0;top:0;height:88%;aspect-ratio:699/801;animation:float 7s ease-in-out infinite}
+.island{position:relative;display:block;width:100%;height:100%}
+.glow{position:absolute;left:0;right:0;top:-6%;height:58%;background:radial-gradient(closest-side,#7dff9ab3,#5cf58655 55%,#5cf58600);filter:blur(14px);animation:glow 4s ease-in-out infinite}
+.island{filter:drop-shadow(0 0 10px #6dff9026)}@keyframes glow{50%{opacity:.6}}
+#cat{filter:drop-shadow(0 0 7px #7fd0ff66);position:absolute;left:-16%;bottom:-8%;width:66%;aspect-ratio:1;cursor:pointer;z-index:2}
+#hint{position:absolute;left:-16%;bottom:-30px;width:66%;text-align:center;font-size:14px;color:#9fc3e8}
 @keyframes float{50%{transform:translateY(-14px)}}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.island{animation:none}}
+@media(prefers-reduced-motion:reduce){.isle,.glow{animation:none}}
 </style></head><body>
 <canvas id="fx" aria-hidden="true"></canvas>
-<nav><button class="b" id="mode" type="button"></button><div><a class="b" href="respack.html">Ресурспак</a><button class="b" disabled>Сборка · скоро</button></div></nav>
+<nav><button class="b" id="mode" type="button"></button><div><a class="b" href="respack.html"><svg viewBox="0 0 3 3" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1z"/></svg>Ресурспак</a><button class="b" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.500 4.500l9 5"/></svg>Сборка · скоро</button></div></nav>
 <main>
 <section class="left">
 <h1><span class="logobox"><img class="logo" src="logo.png" alt="Кипятильник"><img class="frost" src="logo_frost.png" alt=""><img class="moss" src="logo_moss.png" alt=""></span></h1>
@@ -37,9 +41,9 @@ p{color:#9fc3e8}.play{display:block;width:280px;max-width:100%;margin:22px auto;
 </div>
 </section>
 <section class="stage">
-<img class="island" src="island.png" alt="Парящий островок с деревом под куполом">
+<div class="isle"><span class="glow"></span><img class="island" src="island.png" alt="Парящий островок с деревом под куполом"></div>
 <div id="cat" tabindex="0" role="button" aria-label="Котик"></div><div id="hint"></div>
 </section>
 </main>
-<script src="fx.js"></script><script src="cat.js"></script>
+<script src="fx.js"></script><script src="cat-model.js"></script><script src="cat.js"></script>
 </body></html>

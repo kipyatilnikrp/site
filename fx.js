@@ -24,8 +24,8 @@ size();set(winter);
   F.forEach(function(f){if(!still){f.y+=f.v/H;if(f.y>1){f.y-=1;f.x=Math.random()}}
    var px=f.x*c.width+Math.sin(t/1200+f.p)*14,py=(((f.y*H-scrollY)%H)+H)%H-12,d=60;
    view.forEach(function(k){var dx=Math.max(k[0]-scrollX-px,0,px-(k[2]-scrollX)),dy=Math.max(k[1]-scrollY-py,0,py-(k[3]-scrollY));d=Math.min(d,Math.hypot(dx,dy))});
-   /* плавно бледнеют рядом с текстом, но никогда не исчезают совсем */
-   var s=d/60;s=s*s*(3-2*s);f.a+=(.22+.78*s-f.a)*.08;x.globalAlpha=f.a;var im=K[f.k];x.drawImage(im,px,py,im.width*3,im.height*3)});
+   /* очень медленно растворяются над текстом и никогда не исчезают совсем */
+   var s=d/60;s=s*s*(3-2*s);f.a+=(.35+.65*s-f.a)*.008;x.globalAlpha=f.a;var im=K[f.k];x.drawImage(im,px,py,im.width*3,im.height*3)});
  }else{B.forEach(function(b){if(!still){b.y-=b.v/c.height;if(b.y<-.05){b.y=1.05;b.x=Math.random()}}
    var px=b.x*c.width+Math.sin(t/500+b.p)*6+b.dx,py=b.y*c.height,ux=px-mx,uy=py-my,d=Math.hypot(ux,uy);
    if(d<110)b.dx+=(ux<0?-1:1)*(110-d)*.03;b.dx*=.95;
