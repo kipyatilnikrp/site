@@ -10,7 +10,7 @@ a.b:hover,button.b:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 
 .b:disabled{opacity:.6;cursor:default}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center;max-width:1200px;width:100%;margin:0 auto;padding:16px 16px 40px}
 .left{text-align:center}h1{margin:0}
-.logobox{position:relative;display:block;max-width:680px;margin:0 auto 8px}.logobox img{display:block;width:100%}
+.logobox{position:relative;display:block;max-width:600px;margin:0 auto 48px}.logobox img{display:block;width:100%}
 .logobox .frost{position:absolute;inset:0;opacity:0;transition:opacity 1s}
 .winter .logobox .frost{opacity:1}.winter .logobox .logo{opacity:0}
 p{color:#9fc3e8}.play{display:block;width:280px;max-width:100%;margin:22px auto;padding:14px;font-weight:700;font-size:18px;background:linear-gradient(#7fd0ff,#3b8fe0);color:#06213d;border:0}
@@ -41,5 +41,6 @@ nav .b{display:flex;align-items:center;gap:8px}nav .b svg{width:18px;height:18px
 <section class="stage"><div class="isle"><span class="glow"></span><img class="island" src="island.png" alt="Парящий островок с деревом под куполом"></div></section>
 </main>
 <script src="fx.js"></script>
-<script>fetch('news.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(list){var seen=0;try{seen=+localStorage.getItem('kip-news-seen')||0}catch(e){}
-if(list.length&&list[0].id>seen){var b=document.getElementById('newsbtn');b.classList.add('new');b.title='Есть новые новости'}}).catch(function(){});</script></body></html>
+<script>function get(f){return fetch(f,{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
+Promise.all([get('news.json'),get('posts.json')]).then(function(l){var seen=0;try{seen=+localStorage.getItem('kip-news-time')||0}catch(e){}
+if(l[0].concat(l[1]).some(function(x){return Date.parse(x.date)>seen})){var b=document.getElementById('newsbtn');b.classList.add('new');b.title='Есть новые новости'}});</script></body></html>
