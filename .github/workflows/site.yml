@@ -4,70 +4,39 @@ on:
     branches: [main]
   schedule:
     - cron: "*/10 * * * *"
-  workflow_dispatch: # на другой ветке только собирает, без публикации
+  workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Проверить данные
-        run: python3 check.py
-
-      # Если Telegram недоступен, сайт выйдет с новостями из прошлого запуска
-      - name: Прошлые новости
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            news.json
-            news
-          key: news-latest
-          restore-keys: news-
       - name: Новости из Telegram
-        id: news
-        continue-on-error: true
         run: python3 news.py
-      - name: Запомнить новости
-        if: steps.news.outcome == 'success'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            news.json
-            news
-          key: news-${{ hashFiles('news.json') }}
-
-      - name: Кеш модов
-        id: mods
+      - name: Кеш zip с модами
+        id: zip
         uses: actions/cache@v4
         with:
           path: |
             KIPRP-mods.zip
             mods.json
             mod-icons
-          key: mods-${{ hashFiles('KIPRP.mrpack', 'mods.py', 'mods-info.json') }}
-      - name: Собрать моды
-        if: steps.mods.outputs.cache-hit != 'true'
+          key: mods2-${{ hashFiles('KIPRP.mrpack', 'mods.py') }}
+      - name: Собрать zip с модами
+        if: steps.zip.outputs.cache-hit != 'true'
         run: python3 mods.py
-
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
-
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v6
       - id: deployment
         uses: actions/deploy-pages@v5
