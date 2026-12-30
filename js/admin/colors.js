@@ -6,7 +6,7 @@ import { currentPage, onPreview, pageInfo } from "./preview.js";
 
 // какие кнопки есть на странице; остальные цвета нужны везде
 const BUTTON_PAGES = { light: ["index"], play: ["index", "guide"], guide: ["index", "guide"] };
-Object.assign(BUTTON_PAGES, { mrpack: ["build", "guide"], zip: ["build"] });
+Object.assign(BUTTON_PAGES, { mrpack: ["build", "guide"], zip: ["build"], number: ["guide"] });
 
 const theme = (bg, light, card, line, muted, accent, play, guide, mrpack, zip) => ({
   ...{ bg, light, card, line, muted, accent, play, guide, mrpack, zip },
@@ -124,7 +124,7 @@ export function initColors() {
     const dots = ["bg", "play", "guide", "mrpack"].map((key) => {
       const dot = el("i", {});
       dot.style.background =
-        colors[key] ?? { bg: "#0a1428", play: "#b4d9c6", guide: "#cdc5e6", mrpack: "#b1cfe8" }[key];
+        colors[key] ?? { bg: "#0a1428", play: "#79c10f", guide: "#d5e7fb", mrpack: "#b0e8bb" }[key];
       return dot;
     });
     button.prepend(el("span", { className: "dots" }, ...dots));

@@ -9,11 +9,12 @@
   --accent: #a9d3ee;
   --light: #17365f; /* светлое пятно на фоне главной */
 
-  /* пастельные кнопки: класс .fill красит кнопку в --c */
-  --play: #b4d9c6;
-  --guide: #cdc5e6;
-  --mrpack: #b1cfe8;
-  --zip: #e8cfc0;
+  /* цветные кнопки: класс .fill красит кнопку в --c */
+  --play: #79c10f;
+  --guide: #d5e7fb;
+  --mrpack: #b0e8bb;
+  --zip: #bdd1f4;
+  --number: #f0f4ff; /* кружки с номерами шагов в гайде */
 
   --radius: 12px;
 }
@@ -173,6 +174,11 @@ a.fill:hover {
 .ip.copied small,
 .ip.copied button {
   color: var(--play);
+}
+
+/* страница открыта окошком поверх главной: своё управление там не нужно */
+.in-window :is([data-item="home"], #mode, #fx) {
+  display: none;
 }
 
 /* своя картинка и объявление из админ-панели */

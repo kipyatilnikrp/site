@@ -123,9 +123,10 @@ function drawBubbles(time, frames) {
 /* --- Цикл: крутится, только пока есть что двигать --- */
 let pending = 0;
 let lastTime = 0;
+let paused = false;
 
 function requestDraw() {
-  pending ||= requestAnimationFrame(draw);
+  if (!paused) pending ||= requestAnimationFrame(draw);
 }
 
 function draw(now) {
@@ -156,6 +157,12 @@ export function setSnowAmount(count) {
   requestDraw();
 }
 
+/** Пока страницу полностью закрывает вкладка, рисовать незачем. */
+export function pauseEffects(on) {
+  paused = on;
+  requestDraw();
+}
+
 function resize() {
   canvas.width = innerWidth;
   canvas.height = innerHeight;
@@ -176,6 +183,10 @@ export function startEffects() {
   addEventListener("mousemove", (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+  });
+  // снег переключили во вкладке или в другом окне
+  addEventListener("storage", (e) => {
+    if (e.key === MODE_KEY && !modeButton?.hidden) setWinter(e.newValue !== "std", { remember: false });
   });
   if (modeButton) modeButton.onclick = () => setWinter(!winter);
   resize();
