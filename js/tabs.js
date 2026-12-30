@@ -7,9 +7,12 @@ import { pauseEffects } from "./effects.js";
 const TABS = ["news", "respack", "build"];
 const WINDOWS = ["guide"];
 const DURATION = 480;
+const HOVER_DELAY = 60; // мышь просто проехала мимо кнопки
+const PREPARED_LIFE = 60000; // потом содержимое могло устареть
 const READY_TIMEOUT = 4000; // если страница не ответила, всё равно показываем, что есть
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const layers = []; // открытые слои, верхний последний
+let prepared = null; // слой, загруженный заранее: на его кнопку навели мышь
 
 const isPage = (name) => TABS.includes(name) || WINDOWS.includes(name);
 
@@ -131,12 +134,58 @@ function createLayer(name, { button = null, rect = null } = {}) {
     e.preventDefault();
     goBack();
   });
-  setTimeout(() => showPage(layer), READY_TIMEOUT);
+  document.body.append(box);
   return layer;
+}
+
+/* --- Загрузка заранее --- */
+function dropPrepared() {
+  clearTimeout(prepared?.timer);
+  prepared?.box.remove();
+  prepared = null;
+}
+
+/** Загружает вкладку невидимой, чтобы к нажатию она была готова. */
+function prepare(button) {
+  const name = tabName(button);
+  if (!name || layers.length || prepared?.button === button) return;
+  dropPrepared();
+  prepared = createLayer(name, { button });
+  prepared.timer = setTimeout(dropPrepared, PREPARED_LIFE);
+}
+
+function takeLayer(name, origin) {
+  if (!prepared || prepared.name !== name || prepared.button !== origin.button) {
+    dropPrepared();
+    return createLayer(name, origin);
+  }
+  const layer = prepared;
+  clearTimeout(layer.timer);
+  prepared = null;
+  return layer;
+}
+
+/** Кладёт в кеш браузера страницы вкладок с их стилями и скриптами: на телефоне наведения нет. */
+async function warmCache() {
+  if (navigator.connection?.saveData) return;
+  const names = [...TABS, ...WINDOWS].filter(findButton);
+  await Promise.all(
+    names.map(async (name) => {
+      const mode = WINDOWS.includes(name) ? "window" : "tab";
+      const html = await (await fetch(`${name}.html?${mode}`)).text();
+      const files = [...html.matchAll(/(?:href|src)="((?:css|js)\/[^"]+)"/g)].map(([, file]) => file);
+      await Promise.all(files.map((file) => fetch(file)));
+    }),
+  ).catch(() => {}); // не вышло: вкладка загрузится при открытии
 }
 
 function showPage(layer) {
   layer.page.classList.add("ready");
+}
+
+/** Страница могла загрузиться заранее, поэтому сообщаем ей, когда её действительно открыли. */
+function tellShown(layer) {
+  layer.frame.contentWindow.postMessage({ type: "shown" }, location.origin);
 }
 
 /** Под вкладкой главная не видна: не рисуем там снег и не прокручиваем её. */
@@ -147,10 +196,11 @@ function updateHome() {
 }
 
 async function openLayer(name, origin, animated = true) {
-  const layer = createLayer(name, origin);
+  const layer = takeLayer(name, origin);
   layers.push(layer);
-  document.body.append(layer.box);
   layer.box.showModal();
+  tellShown(layer);
+  setTimeout(() => showPage(layer), READY_TIMEOUT);
   layer.frame.focus();
   updateHome();
   if (animated && !(await animate(layer, true))) return;
@@ -197,9 +247,12 @@ export function startTabs() {
     open(name, { button: link });
   });
   addEventListener("message", ({ origin, source, data }) => {
-    const layer = layers.find(({ frame }) => frame.contentWindow === source);
+    const layer = [...layers, prepared].find((item) => item?.frame.contentWindow === source);
     if (origin !== location.origin || !layer) return;
-    if (data.type === "ready") showPage(layer);
+    if (data.type === "ready") {
+      showPage(layer);
+      if (layer !== prepared) tellShown(layer);
+    }
     if (data.type === "home" && layer === layers.at(-1)) goBack();
     if (data.type === "open" && isPage(data.page) && layer === layers.at(-1)) {
       const shift = layer.frame.getBoundingClientRect();
@@ -207,6 +260,18 @@ export function startTabs() {
       open(data.page, { rect: new DOMRect(x + shift.x, y + shift.y, width, height) });
     }
   });
+  let hover = 0;
+  addEventListener("pointerover", (e) => {
+    clearTimeout(hover);
+    const button = e.target.closest("a[href]");
+    if (button && e.pointerType === "mouse") hover = setTimeout(() => prepare(button), HOVER_DELAY);
+  });
+  addEventListener(
+    "focusin",
+    (e) => e.target.matches("a[href]") && e.target.matches(":focus-visible") && prepare(e.target),
+  );
+  if (document.readyState === "complete") warmCache();
+  else addEventListener("load", warmCache);
   addEventListener("popstate", () => followHistory(true));
   followHistory(false); // страницу обновили с открытой вкладкой
 }

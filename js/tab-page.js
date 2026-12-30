@@ -3,7 +3,16 @@ import { pageName } from "./common.js";
 
 const PAGES = ["index", "news", "respack", "build", "guide"];
 const mode = { "?tab": "tab", "?window": "window" }[location.search];
+const inside = parent !== window && Boolean(mode);
 const send = (message) => parent.postMessage(message, location.origin);
+
+/** Ждёт, пока страницу увидят: главная может загрузить вкладку заранее. */
+export const whenShown = new Promise((resolve) => {
+  if (!inside) return resolve();
+  addEventListener("message", ({ origin, source, data }) => {
+    if (origin === location.origin && source === parent && data.type === "shown") resolve();
+  });
+});
 
 function openLink(e) {
   const link = e.target.closest("a[href]");
@@ -24,7 +33,7 @@ function openLink(e) {
 }
 
 export function startTabPage() {
-  if (parent === window || !mode) return;
+  if (!inside) return;
   document.documentElement.classList.add(`in-${mode}`);
   addEventListener("click", openLink);
   if (mode === "window") addEventListener("keydown", (e) => e.key === "Escape" && send({ type: "home" }));
