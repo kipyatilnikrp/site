@@ -1,0 +1,626 @@
+[
+  {
+    "title": "Лук и арбалет",
+    "groups": [
+      {
+        "title": "Лук",
+        "items": [
+          {
+            "name": "АК-74",
+            "english": "AK-74",
+            "base": "Лук",
+            "image": "items/ak-74.png"
+          },
+          {
+            "name": "Дрель",
+            "english": "Power Drill",
+            "base": "Лук",
+            "image": "items/power-drill.png"
+          },
+          {
+            "name": "Кольт M1911",
+            "english": "Colt M1911",
+            "base": "Лук",
+            "image": "items/colt-m1911.png"
+          },
+          {
+            "name": "Пистолет с глушителем",
+            "english": "Silenced Pistol",
+            "base": "Лук",
+            "image": "items/silenced-pistol.png"
+          },
+          {
+            "name": "MAC-10",
+            "base": "Лук",
+            "image": "items/mac-10.png"
+          },
+          {
+            "name": "WX18",
+            "base": "Лук",
+            "image": "items/wx18.png"
+          }
+        ]
+      },
+      {
+        "title": "Арбалет",
+        "items": [
+          {
+            "name": "Амбассадор",
+            "english": "Ambassador",
+            "base": "Арбалет",
+            "image": "items/ambassador.png"
+          },
+          {
+            "name": "Слонобой",
+            "english": "Elephant Gun",
+            "base": "Арбалет",
+            "image": "items/elephant-gun.png"
+          },
+          {
+            "name": "Винтовка Маузера",
+            "english": "Mauser Rifle",
+            "base": "Арбалет",
+            "image": "items/mauser-rifle.png"
+          },
+          {
+            "name": "Револьвер",
+            "english": "Revolver",
+            "base": "Арбалет",
+            "image": "items/revolver.png"
+          },
+          {
+            "name": "Дробовик",
+            "english": "Shotgun",
+            "base": "Арбалет",
+            "image": "items/shotgun.png"
+          },
+          {
+            "name": "HK G36",
+            "base": "Арбалет",
+            "image": "items/hk-g36.png"
+          },
+          {
+            "name": "Снайперская винтовка",
+            "english": "Sniper Rifle",
+            "base": "Арбалет",
+            "image": "items/sniper-rifle.png"
+          },
+          {
+            "name": "Тяжёлая ноша",
+            "english": "Heavy Burden",
+            "base": "Арбалет",
+            "image": "items/heavy-burden.png"
+          },
+          {
+            "name": "Транквилизатор",
+            "english": "Tranquilizer",
+            "base": "Арбалет",
+            "image": "items/tranquilizer.png"
+          },
+          {
+            "name": "Винторез",
+            "english": "Vintorez",
+            "base": "Арбалет",
+            "image": "items/vintorez.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Мечи",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Био клинок",
+            "english": "Bio Blade",
+            "base": "Все виды мечей",
+            "image": "items/bio-blade.png"
+          },
+          {
+            "name": "Бо",
+            "english": "Bo Staff",
+            "base": "Все виды мечей",
+            "image": "items/bo-staff.png"
+          },
+          {
+            "name": "Кухонный нож",
+            "english": "Kitchen Knife",
+            "base": "Все виды мечей",
+            "image": "items/kitchen-knife.png"
+          },
+          {
+            "name": "Священная глефа",
+            "english": "Sacred Glaive",
+            "base": "Все виды мечей",
+            "image": "items/sacred-glaive.png"
+          },
+          {
+            "name": "Треска",
+            "english": "Cod",
+            "base": "Все виды мечей",
+            "image": "items/cod.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Инструменты",
+    "groups": [
+      {
+        "title": "Кирки",
+        "items": [
+          {
+            "name": "Ангельский якорь",
+            "english": "Angel Anchor",
+            "base": "Все виды кирок",
+            "image": "items/angel-anchor.png"
+          },
+          {
+            "name": "Дьявольский якорь",
+            "english": "Devil Anchor",
+            "base": "Все виды кирок",
+            "image": "items/devil-anchor.png"
+          },
+          {
+            "name": "Капель",
+            "english": "Dripstone Pick",
+            "base": "Все виды кирок",
+            "image": "items/dripstone-pick.png"
+          },
+          {
+            "name": "Тунелерой",
+            "english": "Tunnel Digger",
+            "base": "Все виды кирок",
+            "image": "items/tunnel-digger.png"
+          },
+          {
+            "name": "Бур",
+            "english": "Drill",
+            "base": "Все виды кирок",
+            "image": "items/drill.png"
+          }
+        ]
+      },
+      {
+        "title": "Топоры",
+        "items": [
+          {
+            "name": "Жатвенная коса",
+            "english": "Harvest Scythe",
+            "base": "Все виды топоров",
+            "image": "items/harvest-scythe.png"
+          }
+        ]
+      },
+      {
+        "title": "Лопаты",
+        "items": [
+          {
+            "name": "Лопата",
+            "english": "Shovel",
+            "base": "Все виды лопат",
+            "image": "items/shovel.png"
+          },
+          {
+            "name": "Снегоуборочная лопата",
+            "english": "Snow Shovel",
+            "base": "Все виды лопат",
+            "image": "items/snow-shovel.png"
+          },
+          {
+            "name": "Ложка",
+            "english": "Spoon",
+            "base": "Все виды лопат",
+            "image": "items/spoon.png"
+          }
+        ]
+      },
+      {
+        "title": "Мотыги",
+        "items": [
+          {
+            "name": "Грабли",
+            "english": "Rake",
+            "base": "Все виды мотыг",
+            "image": "items/rake.png"
+          },
+          {
+            "name": "Вилы",
+            "english": "Pitchfork",
+            "base": "Все виды мотыг",
+            "image": "items/pitchfork.png"
+          }
+        ]
+      },
+      {
+        "title": "Огниво",
+        "items": [
+          {
+            "name": "Канистра бензина",
+            "english": "Gas Can",
+            "base": "Огниво",
+            "image": "items/gas-can.png"
+          },
+          {
+            "name": "Дешёвая зажигалка",
+            "english": "Cheap Lighter",
+            "base": "Огниво",
+            "image": "items/cheap-lighter.png"
+          },
+          {
+            "name": "Золотая зажигалка",
+            "english": "Golden Lighter",
+            "base": "Огниво",
+            "image": "items/golden-lighter.png"
+          },
+          {
+            "name": "Зажигалка",
+            "english": "Lighter",
+            "base": "Огниво",
+            "image": "items/lighter.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Головные уборы и лицо",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Соломенная шляпа",
+            "english": "Straw Hat",
+            "base": "Вырезанная тыква",
+            "image": "items/straw-hat.png"
+          },
+          {
+            "name": "Цилиндр",
+            "english": "Top Hat",
+            "base": "Вырезанная тыква",
+            "image": "items/top-hat.png"
+          },
+          {
+            "name": "Кепка с ушками",
+            "english": "Cat Ear Cap",
+            "base": "Вырезанная тыква",
+            "image": "items/cat-ear-cap.png"
+          },
+          {
+            "name": "Гарри",
+            "english": "Harry",
+            "base": "Вырезанная тыква",
+            "image": "items/harry.png"
+          },
+          {
+            "name": "Сигара",
+            "english": "Cigar",
+            "base": "Вырезанная тыква",
+            "image": "items/cigar.png"
+          },
+          {
+            "name": "Сигарета",
+            "english": "Cigarette",
+            "base": "Вырезанная тыква",
+            "image": "items/cigarette.png"
+          },
+          {
+            "name": "Трубка",
+            "english": "Smoking Pipe",
+            "base": "Вырезанная тыква",
+            "image": "items/smoking-pipe.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Транспорт",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Додо",
+            "english": "Dodo",
+            "base": "Вырезанная тыква",
+            "image": "items/dodo.png"
+          },
+          {
+            "name": "И-15",
+            "english": "I-15",
+            "base": "Вырезанная тыква",
+            "image": "items/i-15.png"
+          },
+          {
+            "name": "Чоппер",
+            "english": "Chopper",
+            "base": "Лошадь-скелет (бирка). Нужны ETF и EMF",
+            "image": "items/chopper.png"
+          },
+          {
+            "name": "Санчез",
+            "english": "Sanchez",
+            "base": "Лошадь-скелет (бирка). Нужны ETF и EMF",
+            "image": "items/sanchez.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Музыкальные инструменты",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Электроакустическая гитара",
+            "english": "Acoustic-Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/acoustic-electric-guitar.png"
+          },
+          {
+            "name": "Электрогитара Explorer",
+            "english": "Explorer Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/explorer-electric-guitar.png"
+          },
+          {
+            "name": "Электрогитара SG",
+            "english": "SG Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/sg-electric-guitar.png"
+          },
+          {
+            "name": "Электрогитара Star",
+            "english": "Star Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/star-electric-guitar.png"
+          },
+          {
+            "name": "Электрогитара Stratocaster",
+            "english": "Stratocaster Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/stratocaster-electric-guitar.png"
+          },
+          {
+            "name": "Электрогитара Warlock",
+            "english": "Warlock Electric Guitar",
+            "base": "Кожаная конская броня",
+            "image": "items/warlock-electric-guitar.png"
+          },
+          {
+            "name": "Нательный барабан",
+            "english": "Body Drum",
+            "base": "Кожаная конская броня",
+            "image": "items/body-drum.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Зонты",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Свёрнутый окрашенный зонт",
+            "english": "Rolled Up Stained Umbrella",
+            "base": "Кожаная конская броня",
+            "image": "items/rolled-up-stained-umbrella.png"
+          },
+          {
+            "name": "Окрашенный зонт в полоску",
+            "english": "Stained Striped Umbrella",
+            "base": "Кожаная конская броня",
+            "image": "items/stained-striped-umbrella.png"
+          },
+          {
+            "name": "Окрашенный зонт",
+            "english": "Stained Umbrella",
+            "base": "Кожаная конская броня",
+            "image": "items/stained-umbrella.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Шалкеры",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Кейс",
+            "english": "Case",
+            "base": "Любой шалкеровый ящик",
+            "image": "items/case.png"
+          },
+          {
+            "name": "Чемодан",
+            "english": "Suitcase",
+            "base": "Любой шалкеровый ящик",
+            "image": "items/suitcase.png"
+          },
+          {
+            "name": "Дипломат",
+            "english": "Briefcase",
+            "base": "Любой шалкеровый ящик",
+            "image": "items/briefcase.png"
+          },
+          {
+            "name": "Металлический кейс",
+            "english": "Metal Case",
+            "base": "Любой шалкеровый ящик",
+            "image": "items/metal-case.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Тотем бессмертия",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Маленькие наручные часы",
+            "english": "Small Watch",
+            "base": "Тотем бессмертия",
+            "image": "items/small-watch.png"
+          },
+          {
+            "name": "Плюшевый мишка",
+            "english": "Teddy Bear",
+            "base": "Тотем бессмертия",
+            "image": "items/teddy-bear.png"
+          },
+          {
+            "name": "Трость",
+            "english": "Cane",
+            "base": "Тотем бессмертия",
+            "image": "items/cane.png"
+          },
+          {
+            "name": "Аксельбант",
+            "english": "Aglet",
+            "base": "Тотем бессмертия",
+            "image": "items/aglet.png"
+          },
+          {
+            "name": "Наручные часы",
+            "english": "Watch",
+            "base": "Тотем бессмертия",
+            "image": "items/watch.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Декор",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Документ",
+            "english": "Document",
+            "base": "Написанная книга, Книга с пером",
+            "image": "items/document.png"
+          },
+          {
+            "name": "Кальян",
+            "english": "Hookah",
+            "base": "Стеклянная панель",
+            "image": "items/hookah.png"
+          },
+          {
+            "name": "Кассовый аппарат",
+            "english": "Cash Register",
+            "base": "Железный слиток",
+            "image": "items/cash-register.png"
+          },
+          {
+            "name": "Стройка с микрофоном",
+            "english": "Microphone Stand",
+            "base": "Железный слиток",
+            "image": "items/microphone-stand.png"
+          },
+          {
+            "name": "Паутина на стене",
+            "english": "Wall Cobweb",
+            "base": "Паутина",
+            "image": "items/wall-cobweb.png"
+          },
+          {
+            "name": "Чертёж",
+            "english": "Blueprint",
+            "base": "Написанная книга, Книга с пером",
+            "image": "items/blueprint.png"
+          },
+          {
+            "name": "Книга",
+            "english": "Book",
+            "base": "Написанная книга, Книга с пером",
+            "image": "items/book.png"
+          },
+          {
+            "name": "Открытая папка с файлами",
+            "english": "Open File Folder",
+            "base": "Книга с пером, Написанная книга",
+            "image": "items/open-file-folder.png"
+          },
+          {
+            "name": "Папка с файлами",
+            "english": "File Folder",
+            "base": "Книга с пером, Написанная книга",
+            "image": "items/file-folder.png"
+          },
+          {
+            "name": "Паутина в углу",
+            "english": "Corner Cobweb",
+            "base": "Паутина",
+            "image": "items/corner-cobweb.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Разное",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "name": "Чупачупс",
+            "english": "Lollipop",
+            "base": "Булава",
+            "image": "items/lollipop.png"
+          },
+          {
+            "name": "Мьёльнир",
+            "english": "Mjolnir",
+            "base": "Булава",
+            "image": "items/mjolnir.png"
+          },
+          {
+            "name": "Ашкуди со вкусом манго",
+            "english": "HQD Mango",
+            "base": "Козий рог",
+            "image": "items/hqd-mango.png"
+          },
+          {
+            "name": "Патрон",
+            "english": "Cartridge",
+            "base": "Стрела",
+            "image": "items/cartridge.png"
+          },
+          {
+            "name": "Бутылка колы",
+            "english": "Cola Bottle",
+            "base": "Зелье, Бутылочка мёда",
+            "image": "items/cola-bottle.png"
+          },
+          {
+            "name": "Банка колы",
+            "english": "Cola Can",
+            "base": "Зелье, Бутылочка мёда",
+            "image": "items/cola-can.png"
+          }
+        ]
+      }
+    ]
+  }
+]

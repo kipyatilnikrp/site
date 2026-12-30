@@ -1,0 +1,80 @@
+body {
+  max-width: 640px;
+  padding-top: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+select,
+input,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background: #0e1b31;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  margin: 6px 0;
+}
+select,
+input[type="checkbox"] {
+  width: auto;
+}
+input[type="checkbox"] {
+  margin-right: 8px;
+}
+label {
+  display: block;
+  margin: 8px 0;
+}
+button {
+  cursor: pointer;
+  background: #1b355c;
+}
+button.main {
+  background: linear-gradient(#7fd0ff, #3b8fe0);
+  color: #06213d;
+  font-weight: 700;
+  border: 0;
+}
+button:disabled {
+  opacity: 0.5;
+}
+nav button.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px #5ad1ff66;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+small {
+  color: var(--muted);
+}
+#msg {
+  position: sticky;
+  bottom: 8px;
+  background: #1b355c;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+#msg:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
