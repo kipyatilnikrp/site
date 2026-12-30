@@ -128,12 +128,17 @@ def main():
         for i, url in enumerate(p["images"]):
             name = "news/%d_%d.jpg" % (p["id"], i)
             try:
+                data = fetch(url)  # сначала качаем: иначе при ошибке останется пустой файл
                 with open(name, "wb") as f:
-                    f.write(fetch(url))
+                    f.write(data)
                 local.append(name)
             except Exception as e:
                 print("картинка не скачалась:", p["id"], e)
         p["images"] = local
+    keep = {os.path.basename(name) for p in posts for name in p["images"]}
+    for name in os.listdir("news"):  # папка приходит из кеша CI, убираем лишнее
+        if name not in keep:
+            os.remove(os.path.join("news", name))
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(posts, f, ensure_ascii=False)
     print("постов:", len(posts))

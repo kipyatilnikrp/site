@@ -1,0 +1,134 @@
+:root {
+  --bg: #0b162c;
+  --card: #152846;
+}
+html:not(.winter) {
+  --bg: #121c30;
+  --card: #1a2945;
+}
+body {
+  max-width: 992px; /* 960 + отступы */
+  padding: 16px;
+}
+a:not(.b) {
+  color: #4a90d9;
+}
+.top {
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+code {
+  font-size: 1em;
+  font-weight: 600;
+  user-select: all;
+}
+
+.items {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+.item {
+  position: relative;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 18px 10px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.item:hover,
+.item:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px 4px #5ad1ff99;
+  z-index: 2;
+  outline: none;
+}
+.item img {
+  width: 112px;
+  height: 112px;
+}
+.item code {
+  display: block;
+}
+.item span {
+  display: block;
+  font-size: 0.72em;
+  opacity: 0.55;
+}
+.item small {
+  display: block;
+  opacity: 0.75;
+}
+.item.ok::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2e7d32;
+  color: #fff;
+  line-height: 28px;
+}
+
+/* снежная шапка на карточке, 8 вариантов по кругу */
+.winter .item::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: -6px;
+  height: 30px;
+  background: var(--cap) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #5f7f9f88);
+}
+.item:nth-child(8n + 1) {
+  --cap: url(../snow-caps/1.png);
+}
+.item:nth-child(8n + 2) {
+  --cap: url(../snow-caps/2.png);
+}
+.item:nth-child(8n + 3) {
+  --cap: url(../snow-caps/3.png);
+}
+.item:nth-child(8n + 4) {
+  --cap: url(../snow-caps/4.png);
+}
+.item:nth-child(8n + 5) {
+  --cap: url(../snow-caps/5.png);
+}
+.item:nth-child(8n + 6) {
+  --cap: url(../snow-caps/6.png);
+}
+.item:nth-child(8n + 7) {
+  --cap: url(../snow-caps/7.png);
+}
+.item:nth-child(8n) {
+  --cap: url(../snow-caps/8.png);
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #2e7d32;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 9;
+}
+#toast.on {
+  opacity: 1;
+}

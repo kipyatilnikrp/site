@@ -1,0 +1,8 @@
+# собирается в CI
+KIPRP-mods.zip
+KIPRP-mods.tmp
+mods.json
+mod-icons/
+news.json
+news/
+__pycache__/
