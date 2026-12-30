@@ -1,1 +1,8 @@
-{}
+{
+ "colors": {
+  "index": {
+   "play": "#79c10f",
+   "guide": "#c4e3ee"
+  }
+ }
+}
