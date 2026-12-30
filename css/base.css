@@ -7,8 +7,8 @@
   --text: #eaf6ff;
   --muted: #9fc3e8;
   --accent: #7fd0ff;
-  --blue: linear-gradient(#3b74a4, #2f6090); /* главные кнопки, текст на них белый */
-  --green: linear-gradient(#4b8449, #3b6d3b);
+  --blue: linear-gradient(#4787be, #3873a8); /* главные кнопки, текст на них белый */
+  --green: linear-gradient(#5a9f55, #478744);
 }
 * {
   box-sizing: border-box;
