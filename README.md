@@ -19,6 +19,7 @@
 
 ## Запуск у себя
 
+    python check.py
     python mods.py
     python news.py
     python -m http.server
