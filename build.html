@@ -12,39 +12,44 @@
   <body data-nobubbles>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="top">
-      <a class="b" href="index.html">← На главную</a><button class="b" id="mode" type="button"></button>
+      <div class="zone" data-zone="top" data-title="Кнопки сверху" data-buttons>
+        <a class="b" data-item="home" href="index.html"><span data-label>← На главную</span></a>
+      </div>
+      <button class="b" id="mode" type="button"></button>
     </div>
     <h1>Сборка сервера</h1>
     <p>
       Minecraft 26.2 · Fabric · модов: <span id="count">…</span>. Наведите на мод, чтобы узнать о нём, нажмите, чтобы
       открыть Modrinth.
     </p>
-    <div class="dl">
-      <a class="b get" data-file="KIPRP.mrpack"
-        ><svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" />
-        </svg>
-        <span><b class="label">Скачать .mrpack</b><small>Для Modrinth App, проще всего</small></span></a
-      >
-      <a class="b get" data-file="KIPRP-mods.zip"
-        ><svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5" />
-        </svg>
-        <span><b class="label">Скачать .zip с модами</b><small>Для установки вручную</small></span></a
-      >
+    <div data-zone="page" data-title="Порядок блоков">
+      <div class="zone dl" data-item="dl" data-zone="dl" data-title="Кнопки скачивания" data-buttons>
+        <a class="b fill get" data-item="mrpack" data-file="KIPRP.mrpack"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" />
+          </svg>
+          <span><b class="label" data-label>Скачать .mrpack</b><small>Для Modrinth App, проще всего</small></span></a
+        >
+        <a class="b fill get zip" data-item="zip" data-file="KIPRP-mods.zip"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12M7 10l5 5 5-5M4 16v5h16v-5" />
+          </svg>
+          <span><b class="label" data-label>Скачать .zip с модами</b><small>Для установки вручную</small></span></a
+        >
+      </div>
+      <details data-item="how" data-title="Как установить">
+        <summary>Как установить</summary>
+        <p>
+          <b>Способ 1, .mrpack (проще).</b> В Modrinth App нажмите «+», выберите импорт из файла, укажите KIPRP.mrpack и
+          запустите сборку.
+        </p>
+        <p>
+          <b>Способ 2, .zip.</b> Установите Fabric для Minecraft 26.2 (загрузчик 0.20.1 или новее). Распакуйте все моды
+          из архива в папку <b>.minecraft\mods</b>.
+        </p>
+      </details>
+      <main id="mods" data-item="mods" data-title="Список модов"><p>Загружаю…</p></main>
     </div>
-    <details>
-      <summary>Как установить</summary>
-      <p>
-        <b>Способ 1, .mrpack (проще).</b> В Modrinth App нажмите «+», выберите импорт из файла, укажите KIPRP.mrpack и
-        запустите сборку.
-      </p>
-      <p>
-        <b>Способ 2, .zip.</b> Установите Fabric для Minecraft 26.2 (загрузчик 0.20.1 или новее). Распакуйте все моды из
-        архива в папку <b>.minecraft\mods</b>.
-      </p>
-    </details>
-    <main id="mods"><p>Загружаю…</p></main>
     <div id="pop" hidden role="dialog">
       <div id="head"></div>
       <div class="in">

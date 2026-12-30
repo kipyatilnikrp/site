@@ -10,8 +10,10 @@ export const say = (text) => {
 
 function lock(on) {
   busy = on;
-  document.querySelectorAll("button").forEach((button) => {
+  // кнопки, которые были выключены и без нас, такими и оставляем
+  document.querySelectorAll(on ? "button:enabled" : "button[data-locked]").forEach((button) => {
     button.disabled = on;
+    button.toggleAttribute("data-locked", on);
   });
 }
 
@@ -27,6 +29,7 @@ export async function run(startText, action, doneText) {
     say(explain(e));
   } finally {
     lock(false);
+    dispatchEvent(new Event("kipunlock")); // кнопки снова включены: панель публикации проверит свои
   }
 }
 
