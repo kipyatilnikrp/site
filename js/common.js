@@ -36,6 +36,9 @@ export async function loadJson(file, fallback) {
 /** Текст без переносов и отступов HTML: по нему ищем замены из админ-панели. */
 export const cleanText = (text) => text.replace(/\s+/g, " ").trim();
 
+/** Имя страницы без .html: index, build, news… */
+export const pageName = () => (location.pathname.split("/").pop() || "index").replace(".html", "");
+
 /** el("a", {href, className}, ...дети): короткая запись createElement. */
 export function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);

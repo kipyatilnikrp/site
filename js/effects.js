@@ -16,7 +16,7 @@ const mouse = { x: -999, y: -999 };
 let winter = storage.get(MODE_KEY) !== "std";
 
 /* --- Где снег не рисуем: карточки, кнопки и текст, чтобы их можно было читать --- */
-const BOXES = ".b, .mod, .item, details, .logobox, article";
+const BOXES = ".b, .mod, .item, details, .logobox, article, .step, .banner, .extra";
 let masks = [];
 let masksDirty = true;
 
@@ -60,7 +60,9 @@ function flakeSprite(rows) {
   return sprite;
 }
 const SPRITES = [flakeSprite(["#.#", ".#.", "#.#"]), flakeSprite([".#.", "#.#", ".#."]), flakeSprite(["#"])];
-const flakes = Array.from({ length: 90 }, (_, i) => ({
+const MAX_FLAKES = 250;
+let flakeCount = 90;
+const flakes = Array.from({ length: MAX_FLAKES }, (_, i) => ({
   x: Math.random(),
   y: Math.random(),
   speed: 0.3 + Math.random() * 0.7,
@@ -72,7 +74,7 @@ function drawSnow(time, frames) {
   if (masksDirty) measureMasks();
   const height = canvas.height + 12;
   ctx.globalAlpha = 0.85;
-  for (const f of flakes) {
+  for (const f of flakes.slice(0, flakeCount)) {
     f.y = (f.y + (f.speed * frames) / height) % 1;
     const x = f.x * canvas.width + Math.sin(time / 1200 + f.phase) * 14;
     // снежинки привязаны к странице, а не к экрану: прокручиваются вместе с ней
@@ -147,6 +149,11 @@ export function setWinter(on, { remember = true } = {}) {
   if (remember) storage.set(MODE_KEY, on ? "snow" : "std");
   dispatchEvent(new CustomEvent("kipmode", { detail: on })); // слушает cat.js
   layoutChanged();
+}
+
+export function setSnowAmount(count) {
+  flakeCount = Math.min(count, MAX_FLAKES);
+  requestDraw();
 }
 
 function resize() {

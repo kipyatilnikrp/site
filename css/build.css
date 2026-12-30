@@ -28,39 +28,24 @@ summary {
 }
 
 .dl {
-  display: flex;
   gap: 14px;
   margin: 18px 0;
-  flex-wrap: wrap;
 }
 .get {
   flex: 1 1 320px;
-  display: flex;
-  align-items: center;
   gap: 16px;
-  padding: 14px 20px 18px 14px;
-  border: 0;
-  border-radius: 16px;
+  padding: 14px 20px 17px 14px;
+  border-radius: calc(var(--radius) + 4px);
   line-height: 1.3;
-  color: #fff;
-  background: var(--blue);
-  box-shadow:
-    inset 0 1px #ffffff47,
-    inset 0 -4px #28557f;
-  transition:
-    transform 0.15s,
-    filter 0.15s,
-    box-shadow 0.15s;
 }
 .get svg {
-  flex: none;
   width: 54px;
   height: 54px;
   padding: 12px;
-  border-radius: 12px;
-  background: #16304f;
+  border-radius: var(--radius);
+  background: #14263c;
   fill: none;
-  stroke: #cfe6f7;
+  stroke: var(--c);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -74,16 +59,7 @@ summary {
 }
 .get small {
   font-size: 14px;
-  color: #fff;
-}
-.get[href]:hover,
-.get[href]:focus-visible {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow:
-    inset 0 1px #ffffff47,
-    inset 0 -4px #28557f,
-    0 4px 16px #0006;
+  font-weight: 400;
 }
 .get[aria-disabled="true"] {
   opacity: 0.55;

@@ -1,5 +1,5 @@
 html {
-  background: #0a1428 radial-gradient(ellipse at 70% 40%, #17365f, #0a1428 65%) fixed;
+  background: var(--bg) radial-gradient(ellipse at 70% 40%, var(--light), var(--bg) 65%) fixed;
 }
 body {
   margin: 0;
@@ -16,35 +16,8 @@ nav {
   padding: 14px;
   flex-wrap: wrap;
 }
-nav div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-nav .b {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-nav .b svg {
-  width: 18px;
-  height: 18px;
-}
-
 .b {
   padding: 10px 18px;
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
-}
-a.b:hover,
-button.b:not(:disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 14px #5ad1ff33;
-}
-.b:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 #newsbtn.new {
   border-color: var(--accent);
@@ -74,17 +47,23 @@ main {
   padding: 16px 16px 40px;
 }
 .left {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
   text-align: center;
 }
 h1 {
   margin: 0;
 }
+h1:not(:last-child) {
+  margin-bottom: 26px;
+}
 
 .logobox {
   position: relative;
   display: block;
-  max-width: 600px;
-  margin: 0 auto 48px;
+  max-width: var(--logo-size, 600px);
+  margin: 0 auto;
 }
 .logobox img {
   display: block;
@@ -103,124 +82,32 @@ h1 {
   opacity: 0;
 }
 
-/* «Играть» и IP в один ряд, шириной с логотип */
+/* большие кнопки в ряд, шириной с логотип */
 .join {
-  display: flex;
-  flex-wrap: wrap;
   gap: 14px;
+  width: 100%;
   max-width: 600px;
   margin: 0 auto;
 }
-.join > * {
+.join > .b {
   flex: 1 1 260px;
-}
-.play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   min-height: 60px;
+}
+.join > .b:not(.ip) {
+  justify-content: center;
   font-weight: 800;
   font-size: 21px;
-  color: #fff;
-  background: var(--green);
-  border: 0;
-  box-shadow:
-    inset 0 1px #ffffff47,
-    inset 0 -4px #33652f;
 }
-.play svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
-a.play:hover {
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px #ffffff47,
-    inset 0 -4px #33652f,
-    0 4px 16px #0006;
-}
-
-/* IP сервера: нажатие копирует, текст можно выделить и руками */
-.ip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.join > .ip {
   padding: 8px 8px 8px 16px;
-  text-align: left;
-}
-.ip:hover,
-.ip.copied {
-  border-color: var(--accent);
-  box-shadow: 0 0 14px #5ad1ff33;
-}
-.ip-text {
-  min-width: 0;
-}
-.ip small {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-}
-.ip code {
-  font:
-    600 16px/1.3 ui-monospace,
-    Consolas,
-    monospace;
-  overflow-wrap: anywhere;
-  user-select: all;
-  cursor: text;
-}
-.ip button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  color: var(--accent);
-  background: #7fd0ff1f;
-  border: 0;
-  border-radius: 9px;
-  cursor: pointer;
-}
-.ip svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ip .check,
-.ip.copied .copy {
-  display: none;
-}
-.ip.copied .check {
-  display: inline;
-}
-.ip.copied small,
-.ip.copied button {
-  color: #7dff9a;
 }
 .social {
-  display: flex;
   gap: 14px;
   justify-content: center;
-  margin-top: 22px;
 }
-.social a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.social svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
+.zone[data-zone="pic"] {
+  justify-content: center;
+  margin-top: 14px;
 }
 
 .stage {
@@ -231,7 +118,7 @@ a.play:hover {
 .isle {
   position: relative;
   margin: 0 auto;
-  width: 82%;
+  width: var(--pic-size, 82%);
   animation: float 7s ease-in-out infinite;
 }
 .island {
@@ -258,6 +145,19 @@ a.play:hover {
   filter: none;
 }
 
+/* место картинки из админ-панели, без настройки она справа */
+main[data-pic="left"] {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+main[data-pic="top"],
+main[data-pic="bottom"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+main[data-pic="left"] .stage,
+main[data-pic="top"] .stage {
+  order: -1;
+}
+
 @keyframes glow {
   50% {
     opacity: 0.6;
@@ -269,7 +169,8 @@ a.play:hover {
   }
 }
 @media (max-width: 800px) {
-  main {
+  main,
+  main[data-pic] {
     grid-template-columns: minmax(0, 1fr);
   }
 }

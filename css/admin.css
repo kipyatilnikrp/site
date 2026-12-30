@@ -2,6 +2,9 @@ body {
   max-width: 640px;
   padding-top: 20px;
 }
+body.design {
+  max-width: 1500px;
+}
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -22,11 +25,12 @@ button {
   width: 100%;
   margin: 6px 0;
 }
-select,
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
   width: auto;
 }
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
   margin-right: 8px;
 }
 label {
@@ -38,15 +42,16 @@ button {
   background: #1b355c;
 }
 button.main {
-  background: var(--blue);
-  color: #fff;
+  background: var(--mrpack);
+  color: #14263c;
   font-weight: 700;
   border: 0;
 }
 button:disabled {
   opacity: 0.5;
 }
-nav button.on {
+nav button.on,
+[data-device].on {
   border-color: var(--accent);
   box-shadow: 0 0 10px #5ad1ff33;
 }
@@ -66,8 +71,7 @@ small {
   color: var(--muted);
 }
 #msg {
-  position: sticky;
-  bottom: 8px;
+  margin: 0 0 8px;
   background: #1b355c;
   border-radius: 10px;
   padding: 10px 14px;
@@ -75,6 +79,234 @@ small {
 #msg:empty {
   display: none;
 }
-[hidden] {
-  display: none !important;
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav button {
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+}
+input[type="color"] {
+  flex: none;
+  width: 44px;
+  height: 36px;
+  margin: 0;
+  padding: 3px;
+  cursor: pointer;
+}
+input[type="range"] {
+  padding: 0;
+}
+.warn {
+  color: #ffd98a;
+}
+
+/* панель публикации внизу экрана */
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 8px 0;
+}
+#bar {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #101f39;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.design #bar {
+  display: flex;
+}
+#bar.dirty {
+  border-color: #ffd98a;
+}
+#bar span {
+  flex: 1 1 200px;
+}
+#bar button {
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+}
+
+/* предпросмотр справа, на телефоне сверху */
+#preview {
+  display: none;
+}
+#framebox {
+  position: relative;
+  height: calc(100vh - 200px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#frame {
+  position: absolute;
+  top: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+.design #work {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.design #preview {
+  display: block;
+  position: sticky;
+  top: 10px;
+}
+@media (max-width: 900px) {
+  .design #work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .design #preview {
+    order: -1;
+    z-index: 4;
+    background: var(--bg);
+  }
+  #framebox {
+    height: 38vh;
+  }
+  #preview .row button {
+    margin: 4px 0;
+    padding: 5px;
+  }
+}
+
+/* цвета */
+.color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.color label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.color button {
+  width: auto;
+  margin: 0;
+  padding: 4px 11px;
+}
+#themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+#themes button {
+  margin: 0;
+  text-align: left;
+}
+.dots {
+  display: inline-flex;
+  margin-right: 8px;
+}
+.dots i {
+  width: 14px;
+  height: 14px;
+  margin-right: -4px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+}
+
+/* расположение */
+.zonebox {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  background: #0e1b31;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.item button {
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  background: none;
+  border: 0;
+}
+.item .name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.item.off .name {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.item.open,
+.item.over {
+  border-color: var(--accent);
+}
+.grip {
+  padding-left: 10px;
+  cursor: grab;
+  color: var(--muted);
+}
+.details {
+  margin: 0 6px;
+  padding: 8px 12px;
+  background: #0e1b3188;
+  border-radius: 0 0 10px 10px;
+}
+.zonebox .row > * {
+  flex: 1;
+}
+.button {
+  margin: 6px 0;
+  padding: 10px;
+  background: #1b355c;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+}
+.version {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.version span {
+  flex: 1;
+}
+.version small {
+  display: block;
+}
+.version button {
+  width: auto;
+}
+#pagebox {
+  padding: 8px 16px;
 }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru" class="winter">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Кипятильник — как играть</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/guide.css" />
+    <script type="module" src="js/site.js"></script>
+    <script type="module" src="js/ip.js"></script>
+  </head>
+  <body data-nobubbles>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="top">
+      <div class="zone" data-zone="top" data-title="Кнопки сверху" data-buttons>
+        <a class="b" data-item="home" href="index.html"><span data-label>← На главную</span></a>
+      </div>
+      <button class="b" id="mode" type="button"></button>
+    </div>
+    <h1>Как начать играть</h1>
+    <p class="lead">Четыре шага: купить доступ, поставить сборку, добавить сервер и зайти.</p>
+    <main data-zone="page" data-title="Порядок блоков">
+      <ol data-item="steps" data-title="Шаги">
+        <li class="step">
+          <h2>Купите доступ</h2>
+          <p>Кнопка «Играть» откроет наш магазин. Это другой сайт, так и должно быть: оплата проходит там.</p>
+          <p>
+            При покупке впишите <b>свой никнейм из Minecraft</b>. Он должен совпадать с ником в лаунчере буква в букву:
+            большие и маленькие буквы, цифры и подчёркивания тоже важны. Доступ выдаётся на этот ник.
+          </p>
+          <p>Проверьте ник ещё раз, заполните остальные поля и оплатите.</p>
+          <a class="b fill play" data-sync="play" href="https://kip.easydonate.ru/" target="_blank" rel="noopener"
+            >Открыть магазин</a
+          >
+        </li>
+        <li class="step">
+          <h2>Поставьте сборку</h2>
+          <p>
+            Сервер работает на Minecraft 26.2. В нашей сборке уже есть Fabric и все моды, например голосовой чат и
+            карта, искать их по одному не нужно.
+          </p>
+          <ul>
+            <li><b>Проще всего:</b> скачайте файл .mrpack и импортируйте его в Modrinth App.</li>
+            <li><b>Вручную:</b> поставьте Fabric для 26.2 и распакуйте .zip в папку <code>.minecraft\mods</code>.</li>
+          </ul>
+          <a class="b fill get" href="build.html">Скачать сборку</a>
+        </li>
+        <li class="step">
+          <h2>Добавьте сервер</h2>
+          <p>Запустите игру с нашей сборкой и тем же ником, который указали при покупке.</p>
+          <p>
+            Откройте «Сетевая игра», нажмите «Добавить» и вставьте адрес сервера. Нажмите на него, чтобы скопировать:
+          </p>
+          <div class="b ip" title="Нажмите, чтобы скопировать">
+            <span class="ip-text"
+              ><small role="status">IP сервера</small><code data-sync="ip">5.231.254.251:25648</code></span
+            >
+            <button type="button" aria-label="Скопировать IP сервера">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="copy" d="M9 9h11v11H9zM5 15H4V4h11v1" />
+                <path class="check" d="M5 13l5 5L20 7" />
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li class="step">
+          <h2>Заходите</h2>
+          <p>Выберите сервер в списке и нажмите «Подключиться».</p>
+          <p>
+            Если сервер попросит пароль, следуйте подсказке в чате. Придумайте новый пароль и никому его не говорите.
+          </p>
+        </li>
+      </ol>
+      <section class="step" data-item="help" data-title="Если не получается">
+        <h2>Если не получается зайти</h2>
+        <ul>
+          <li><b>Нет доступа:</b> сравните ник в лаунчере с тем, что указали при покупке.</li>
+          <li><b>Другая версия:</b> нужна 26.2 с Fabric, проще всего запускать нашу сборку.</li>
+          <li><b>Сервер не найден:</b> скопируйте адрес заново, вместе с цифрами после двоеточия.</li>
+        </ul>
+        <p>Не помогло? Напишите нам, укажите свой ник и приложите скриншот ошибки.</p>
+        <div class="zone" data-zone="contacts" data-title="Кнопки связи" data-buttons>
+          <a class="b" data-item="discord" href="https://discord.gg/DsSb9G87R" target="_blank" rel="noopener"
+            ><span data-label>Discord</span></a
+          >
+          <a class="b" data-item="telegram" href="https://t.me/kipyatilnikrp" target="_blank" rel="noopener"
+            ><span data-label>Telegram</span></a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
