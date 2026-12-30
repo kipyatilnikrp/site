@@ -212,7 +212,8 @@ footer {
   outline: 0;
 }
 .layer::backdrop {
-  background: none;
+  background: #050b17b3;
+  backdrop-filter: blur(10px);
 }
 .layer.tab {
   inset: 0;
@@ -257,9 +258,6 @@ footer {
   border-radius: calc(var(--radius) + 6px);
   box-shadow: 0 20px 70px #000a;
   overflow: hidden;
-}
-.layer.window::backdrop {
-  background: #050b17b3;
 }
 .layer-close {
   position: absolute;

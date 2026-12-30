@@ -6,7 +6,7 @@ import { pauseEffects } from "./effects.js";
 
 const TABS = ["news", "respack", "build"];
 const WINDOWS = ["guide"];
-const DURATION = 480;
+const DURATION = 560;
 const HOVER_DELAY = 60; // мышь просто проехала мимо кнопки
 const PREPARED_LIFE = 60000; // потом содержимое могло устареть
 const READY_TIMEOUT = 4000; // если страница не ответила, всё равно показываем, что есть
@@ -35,6 +35,19 @@ function originRect({ button, rect }) {
 }
 
 /* --- Анимация: одни и те же кадры вперёд при открытии и назад при закрытии --- */
+/** Всё, что под слоем, темнеет и размывается. Конечный вид такой же, как у .layer::backdrop в index.css. */
+function backdropFrames({ box }) {
+  const { backgroundColor, backdropFilter } = getComputedStyle(box, "::backdrop");
+  return [
+    box,
+    [
+      { backgroundColor: "#050b1700", backdropFilter: "blur(0px)" },
+      { backgroundColor, backdropFilter },
+    ],
+    "::backdrop",
+  ];
+}
+
 function tabFrames(layer) {
   const { box, page, rim, label } = layer;
   const rect = originRect(layer);
@@ -88,13 +101,14 @@ async function animate(layer, opening) {
   const start = running ? 1 - Math.min(1, running.currentTime / layer.duration) : 0;
   layer.animations?.forEach((animation) => animation.cancel());
   layer.duration = still.matches ? 1 : layer.isWindow ? DURATION / 2 : DURATION;
-  const frames = layer.isWindow ? windowFrames(layer) : tabFrames(layer);
-  const animations = frames.map(([node, keyframes]) => {
+  const frames = [...(layer.isWindow ? windowFrames(layer) : tabFrames(layer)), backdropFrames(layer)];
+  const animations = frames.map(([node, keyframes, pseudoElement]) => {
     const animation = node.animate(keyframes, {
       duration: layer.duration,
       easing: "cubic-bezier(0.6, 0, 0.4, 1)",
       fill: "both",
       direction: opening ? "normal" : "reverse",
+      pseudoElement,
     });
     animation.currentTime = start * layer.duration;
     return animation;
