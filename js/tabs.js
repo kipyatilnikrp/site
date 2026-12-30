@@ -7,6 +7,8 @@ import { pauseEffects } from "./effects.js";
 const TABS = ["news", "respack", "build"];
 const WINDOWS = ["guide"];
 const DURATION = 560;
+const REVEAL_DELAY = 260; // содержимое начинает проявляться, пока рамка ещё растёт
+const REVEAL_TIME = 900;
 const HOVER_DELAY = 60; // мышь просто проехала мимо кнопки
 const PREPARED_LIFE = 60000; // потом содержимое могло устареть
 const READY_TIMEOUT = 4000; // если страница не ответила, всё равно показываем, что есть
@@ -49,7 +51,7 @@ function backdropFrames({ box }) {
 }
 
 function tabFrames(layer) {
-  const { box, page, rim, label } = layer;
+  const { box, rim, label } = layer;
   const rect = originRect(layer);
   const style = getComputedStyle(layer.button ?? document.querySelector("nav .b"));
   const [top, right, bottom, left] = [
@@ -79,7 +81,6 @@ function tabFrames(layer) {
         { inset: "0px", borderRadius: "0px", opacity: 0 },
       ],
     ],
-    [page, [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1, offset: 0.8 }, { opacity: 1 }]],
     ...(label ? [[label, [{ opacity: 1 }, { opacity: 0, offset: 0.35 }, { opacity: 0 }]]] : []),
   ];
 }
@@ -193,8 +194,43 @@ async function warmCache() {
   ).catch(() => {}); // не вышло: вкладка загрузится при открытии
 }
 
+/* --- Содержимое проявляется сверху вниз: по странице едет маска .masked из index.css --- */
+const HIDDEN = "0% 100%";
+const SHOWN = "0% 0%";
+
+/** Начинает проявлять, когда страница загрузилась и рамка достаточно выросла. */
+function reveal(layer) {
+  if (!layer.loaded || !layer.grown || layer.closing || layer.page.matches(".ready")) return;
+  const { page } = layer;
+  page.classList.add("ready");
+  if (layer.instant || still.matches) return;
+  page.classList.add("masked");
+  layer.reveal = page.animate([{ maskPosition: HIDDEN }, { maskPosition: SHOWN }], {
+    duration: REVEAL_TIME,
+    easing: "cubic-bezier(0.3, 0, 0.5, 1)",
+  });
+  layer.reveal.onfinish = () => page.classList.remove("masked");
+}
+
+/** Обратно, снизу вверх: быстрее, чтобы успеть, пока рамка сжимается. */
+function conceal(layer) {
+  layer.closing = true;
+  const { page } = layer;
+  if (!page.matches(".ready") || layer.isWindow || still.matches) return;
+  const from = page.matches(".masked") ? getComputedStyle(page).maskPosition : SHOWN;
+  if (layer.reveal) layer.reveal.onfinish = null;
+  layer.reveal?.cancel();
+  page.classList.add("masked");
+  page.animate([{ maskPosition: from }, { maskPosition: HIDDEN }], {
+    duration: DURATION * 0.7,
+    easing: "ease-in-out",
+    fill: "both",
+  });
+}
+
 function showPage(layer) {
-  layer.page.classList.add("ready");
+  layer.loaded = true;
+  reveal(layer);
 }
 
 /** Страница могла загрузиться заранее, поэтому сообщаем ей, когда её действительно открыли. */
@@ -217,6 +253,13 @@ async function openLayer(name, origin, animated = true) {
   setTimeout(() => showPage(layer), READY_TIMEOUT);
   layer.frame.focus();
   updateHome();
+  layer.instant = !animated;
+  const grow = () => {
+    layer.grown = true;
+    reveal(layer);
+  };
+  if (animated) setTimeout(grow, layer.isWindow ? REVEAL_DELAY / 2 : REVEAL_DELAY);
+  else grow();
   if (animated && !(await animate(layer, true))) return;
   layer.opened = true;
   updateHome();
@@ -225,6 +268,7 @@ async function openLayer(name, origin, animated = true) {
 async function closeLayer() {
   const layer = layers.pop();
   updateHome();
+  conceal(layer);
   if (!(await animate(layer, false))) return;
   layer.box.close();
   layer.box.remove();
