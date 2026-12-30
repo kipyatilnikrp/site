@@ -158,6 +158,45 @@ main[data-pic="top"] .stage {
   order: -1;
 }
 
+/* благодарности: надпись справа внизу открывает список ников */
+footer {
+  padding: 0 14px 10px;
+  text-align: right;
+}
+.thanks-open {
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.thanks-open:hover {
+  color: var(--text);
+}
+#thanks {
+  inset: auto 14px 52px auto;
+  margin: 0;
+  padding: 14px 18px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px #0006;
+}
+#thanks h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+#thanks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 @keyframes glow {
   50% {
     opacity: 0.6;
