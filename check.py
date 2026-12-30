@@ -1,6 +1,7 @@
 """Проверяет данные сайта перед публикацией. Есть ошибки: сайт не обновится, останется прежний."""
 import json
 import os
+import re
 import sys
 import zipfile
 
@@ -60,7 +61,10 @@ def check_mods():
 
 def check_settings():
     if os.path.exists("site.json"):  # появляется после первого сохранения в админке
-        load("site.json", dict)
+        text = json.dumps(load("site.json", dict))
+        for image in sorted(set(re.findall(r'"(custom/[\w.-]+)"', text))):
+            if not os.path.isfile(image):  # сайт откроется и без неё, публикацию не держим
+                print(f"Внимание: в site.json указана картинка {image}, но файла нет")
 
 
 for check in (check_items, check_posts, check_mods, check_settings):

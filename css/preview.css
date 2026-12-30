@@ -1,0 +1,19 @@
+/* Только для предпросмотра в админ-панели */
+[data-buttons] {
+  min-height: 34px;
+  outline: 1px dashed #ffffff33;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+[data-buttons] > [data-item] {
+  cursor: grab;
+  user-select: none;
+}
+.picked {
+  outline: 3px solid #ffd98a;
+  outline-offset: 2px;
+}
+.dragging {
+  opacity: 0.6;
+  pointer-events: none;
+}

@@ -23,61 +23,154 @@
       </p>
     </form>
     <div id="panel" hidden>
-      <nav class="row">
-        <button type="button" data-tab="t-news">Новости</button
-        ><button type="button" data-tab="t-look">Оформление</button
-        ><button type="button" data-tab="t-text">Тексты</button><button type="button" data-tab="t-pack">Сборка</button>
+      <nav>
+        <button type="button" data-tab="t-news">Новости</button><button type="button" data-tab="t-color">Цвета</button
+        ><button type="button" data-tab="t-layout">Расположение</button
+        ><button type="button" data-tab="t-look">Картинки и эффекты</button
+        ><button type="button" data-tab="t-text">Тексты</button
+        ><button type="button" data-tab="t-banner">Объявление</button
+        ><button type="button" data-tab="t-pack">Сборка</button><button type="button" data-tab="t-backup">Копии</button>
       </nav>
-      <div class="tab" id="t-news">
-        <form class="card" id="form">
-          <b id="title">Новый пост</b><textarea id="text" rows="6" placeholder="Текст новости"></textarea>
-          <input id="photo" type="file" accept="image/*" /><label
-            ><small>Когда опубликовать (пусто — сейчас)</small><input id="when" type="datetime-local" /></label
-          ><button class="main" id="send">Опубликовать</button
-          ><button type="button" id="cancel" hidden>Отменить изменение</button>
-        </form>
-        <div id="posts"></div>
-      </div>
-      <div class="tab" id="t-look" hidden>
-        <div class="card">
-          <label><input type="checkbox" id="winter" /> Зимнее оформление (снег, морозное название)</label><br /><label
-            ><input type="checkbox" id="glow" /> Зелёное свечение вокруг картинки</label
+      <div id="work">
+        <div id="controls">
+          <label id="pagebox" class="card"
+            ><small>Страница</small
+            ><select id="page">
+              <option value="index">Главная</option>
+              <option value="guide">Как играть</option>
+              <option value="news">Новости</option>
+              <option value="build">Сборка</option>
+              <option value="respack">Ресурспак</option>
+            </select></label
           >
-          <label><small>Картинка справа на главной</small><input type="file" id="f-hero" accept="image/*" /></label>
-          <label
-            ><small>Название «Кипятильник», обычное (PNG с прозрачным фоном)</small
-            ><input type="file" id="f-logo" accept="image/*"
-          /></label>
-          <label><small>Название зимнее</small><input type="file" id="f-logoWinter" accept="image/*" /></label>
-          <button class="main" id="savelook" type="button">Сохранить оформление</button
-          ><button id="reset" type="button">Вернуть стандартные картинки</button>
+          <div class="tab" id="t-news">
+            <form class="card" id="form">
+              <b id="title">Новый пост</b><textarea id="text" rows="6" placeholder="Текст новости"></textarea>
+              <input id="photo" type="file" accept="image/*" /><label
+                ><small>Когда опубликовать (пусто — сейчас)</small><input id="when" type="datetime-local" /></label
+              ><button class="main" id="send">Опубликовать</button
+              ><button type="button" id="cancel" hidden>Отменить изменение</button>
+            </form>
+            <div id="posts"></div>
+          </div>
+          <div class="tab" id="t-color" hidden>
+            <div class="card">
+              <label><input type="radio" name="scope" checked /> Только эта страница</label>
+              <label><input type="radio" name="scope" id="allpages" /> Все страницы сразу</label>
+              <b>Готовые темы</b>
+              <div id="themes"></div>
+              <b>Свои цвета</b>
+              <div id="colorlist"></div>
+              <p id="contrast" class="warn" role="status"></p>
+            </div>
+          </div>
+          <div class="tab" id="t-layout" hidden>
+            <p>
+              <small
+                >Перетаскивайте кнопки мышью прямо в предпросмотре или в списке. На телефоне пользуйтесь стрелками.
+                Нажмите на название, чтобы изменить надпись, ссылку и цвет.</small
+              >
+            </p>
+            <div class="card" id="picture">
+              <label
+                ><small>Картинка с островком</small
+                ><select id="pic">
+                  <option value="right">Справа</option>
+                  <option value="left">Слева</option>
+                  <option value="top">Сверху</option>
+                  <option value="bottom">Снизу</option>
+                  <option value="none">Скрыть</option>
+                </select></label
+              >
+              <label><small>Размер картинки</small><input type="range" id="picsize" min="20" max="100" /></label>
+              <label
+                ><small>Размер названия «Кипятильник»</small
+                ><input type="range" id="logosize" min="150" max="900" step="10"
+              /></label>
+            </div>
+            <div id="zones"></div>
+            <button type="button" id="resetlayout">Вернуть исходное расположение этой страницы</button>
+          </div>
+          <div class="tab" id="t-look" hidden>
+            <div class="card">
+              <label><input type="checkbox" id="winter" /> Зимнее оформление (снег, морозное название)</label>
+              <label><input type="checkbox" id="glow" /> Свечение вокруг картинки</label>
+              <label><small>Сколько снега</small><input type="range" id="snow" min="0" max="250" step="10" /></label>
+              <label><small>Скругление кнопок</small><input type="range" id="radius" min="0" max="30" /></label>
+              <label><small>Картинка с островком</small><input type="file" id="f-hero" accept="image/*" /></label>
+              <label
+                ><small>Название «Кипятильник», обычное (PNG с прозрачным фоном)</small
+                ><input type="file" id="f-logo" accept="image/*"
+              /></label>
+              <label><small>Название зимнее</small><input type="file" id="f-logoWinter" accept="image/*" /></label>
+              <button id="resetimages" type="button">Вернуть исходные картинки</button>
+            </div>
+          </div>
+          <div class="tab" id="t-text" hidden>
+            <div class="card">
+              <small
+                >Измените нужные строки. Пустое поле вернёт исходный текст. Надписи на кнопках меняются на вкладке
+                «Расположение».</small
+              >
+              <input type="search" id="textsearch" placeholder="Найти текст" />
+              <div id="texts"></div>
+            </div>
+          </div>
+          <div class="tab" id="t-banner" hidden>
+            <div class="card">
+              <p>
+                <small>Полоса вверху всех страниц, например о вайпе или скидках. Посетитель может её закрыть.</small>
+              </p>
+              <label><input type="checkbox" id="b-on" /> Показывать объявление</label>
+              <label><small>Текст</small><textarea id="b-text" rows="2"></textarea></label>
+              <label><small>Ссылка (необязательно)</small><input id="b-href" placeholder="https://…" /></label>
+              <label><small>Цвет</small><input type="color" id="b-color" /></label>
+              <label><small>Показывать до (пусто — всегда)</small><input type="datetime-local" id="b-until" /></label>
+            </div>
+          </div>
+          <div class="tab" id="t-backup" hidden>
+            <div class="card">
+              <b>Прошлые версии оформления</b>
+              <div id="history"></div>
+            </div>
+            <div class="card">
+              <b>Копия в файл</b><button type="button" id="download">Скачать настройки</button>
+              <label
+                ><small>Загрузить из файла</small><input type="file" id="upload" accept=".json,application/json"
+              /></label>
+              <button type="button" id="resetall">Вернуть исходный вид всего сайта</button>
+            </div>
+          </div>
+          <div class="tab" id="t-pack" hidden>
+            <div class="card">
+              <p>
+                Выберите новый файл сборки (.mrpack из Modrinth App). Список модов и zip обновятся сами за несколько
+                минут.
+              </p>
+              <input type="file" id="pack" accept=".mrpack" /><button class="main" id="savepack" type="button">
+                Заменить сборку
+              </button>
+            </div>
+          </div>
+          <button id="out">Выйти (забыть ключ)</button>
         </div>
+        <aside id="preview">
+          <div class="row">
+            <button type="button" data-device="desktop" class="on">Компьютер</button
+            ><button type="button" data-device="phone">Телефон</button>
+          </div>
+          <div id="framebox"><iframe id="frame" title="Предпросмотр"></iframe></div>
+        </aside>
       </div>
-      <div class="tab" id="t-text" hidden>
-        <div class="card">
-          <select id="page">
-            <option value="index">Главная</option>
-            <option value="news">Новости</option>
-            <option value="build">Сборка</option>
-            <option value="respack">Ресурспак</option>
-          </select>
-          <small>Измените нужные строки и нажмите «Сохранить». Пустое поле вернёт исходный текст.</small>
-          <div id="texts"></div>
-          <button class="main" id="savetext" type="button">Сохранить тексты</button>
-        </div>
-      </div>
-      <div class="tab" id="t-pack" hidden>
-        <div class="card">
-          <p>
-            Выберите новый файл сборки (.mrpack из Modrinth App). Список модов и zip обновятся сами за несколько минут.
-          </p>
-          <input type="file" id="pack" accept=".mrpack" /><button class="main" id="savepack" type="button">
-            Заменить сборку
-          </button>
-        </div>
-      </div>
-      <button id="out">Выйти (забыть ключ)</button>
     </div>
-    <p id="msg" role="status"></p>
+    <footer>
+      <p id="msg" role="status"></p>
+      <div id="bar">
+        <span id="status"></span><button type="button" id="undo" title="Отменить шаг">↶</button
+        ><button type="button" id="redo" title="Вернуть шаг">↷</button
+        ><button type="button" id="discard">Сбросить</button
+        ><button type="button" id="publish" class="main">Опубликовать</button>
+      </div>
+    </footer>
   </body>
 </html>

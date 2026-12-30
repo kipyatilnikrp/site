@@ -1,4 +1,5 @@
 import { $, lastSeenNews, loadNews } from "./common.js";
+import "./ip.js";
 
 const [latest] = await loadNews();
 if (latest && latest.time > lastSeenNews()) {

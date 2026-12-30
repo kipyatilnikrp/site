@@ -11,15 +11,15 @@ let current = null; // кнопка мода, чья карточка откры
 /* --- Кнопки скачивания: включаем, только если файл уже выложен --- */
 async function enableDownload(link) {
   const { file } = link.dataset;
-  const label = link.textContent;
+  const soon = el("span", {}, " · скоро");
   link.setAttribute("aria-disabled", "true");
-  link.textContent = `${label} · скоро`;
+  link.querySelector("small").append(soon);
   const response = await fetch(file, { method: "HEAD", cache: "no-store" }).catch(() => null);
   if (!response?.ok) return;
   link.href = file;
   link.download = "";
   link.removeAttribute("aria-disabled");
-  link.textContent = label;
+  soon.remove();
 }
 
 /* --- Карточка мода --- */

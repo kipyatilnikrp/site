@@ -19,9 +19,9 @@ async function request(path, { accept = "application/vnd.github+json", ...option
 const contents = (path) => `/contents/${path}`;
 
 /** null, если файла нет. */
-async function fileInfo(path) {
+async function fileInfo(path, version) {
   try {
-    return await (await request(contents(path))).json();
+    return await (await request(contents(path) + (version ? `?ref=${version}` : ""))).json();
   } catch (e) {
     if (e.status === 404) return null;
     throw e;
@@ -41,8 +41,9 @@ function fromBase64(base64) {
 
 export const checkAccess = () => request("");
 
-export async function readJson(path, fallback) {
-  const file = await fileInfo(path);
+/** version: sha коммита, если нужна старая версия файла. */
+export async function readJson(path, fallback, version) {
+  const file = await fileInfo(path, version);
   return file ? { data: JSON.parse(fromBase64(file.content)), sha: file.sha } : { data: fallback };
 }
 
@@ -66,6 +67,16 @@ export async function updateJson(path, fallback, change, message) {
 export async function deleteFile(path, message) {
   const file = await fileInfo(path);
   if (file) await request(contents(path), { method: "DELETE", body: JSON.stringify({ message, sha: file.sha }) });
+}
+
+/** Последние коммиты, где меняли файл. */
+export async function fileHistory(path, count = 15) {
+  const response = await request(`/commits?path=${path}&per_page=${count}`);
+  return (await response.json()).map(({ sha, commit }) => ({
+    sha,
+    date: commit.author.date,
+    author: commit.author.name,
+  }));
 }
 
 /** Адрес для <img>: работает и с приватным репозиторием. */

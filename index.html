@@ -13,8 +13,8 @@
     <canvas id="fx" aria-hidden="true"></canvas>
     <nav>
       <button class="b" id="mode" type="button"></button>
-      <div>
-        <a class="b" id="newsbtn" href="news.html"
+      <div class="zone" data-zone="top" data-title="Меню сверху" data-buttons>
+        <a class="b" id="newsbtn" data-item="news" href="news.html"
           ><svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -24,12 +24,12 @@
             stroke-linejoin="round"
           >
             <path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5" /></svg
-          >Новости</a
-        ><a class="b" href="respack.html"
+          ><span data-label>Новости</span></a
+        ><a class="b" data-item="respack" href="respack.html"
           ><svg viewBox="0 0 3 3" aria-hidden="true" shape-rendering="crispEdges">
             <path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1z" /></svg
-          >Ресурспак</a
-        ><a class="b" href="build.html"
+          ><span data-label>Ресурспак</span></a
+        ><a class="b" data-item="build" href="build.html"
           ><svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -39,30 +39,60 @@
             stroke-linejoin="round"
           >
             <path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.500 4.500l9 5" /></svg
-          >Сборка</a
+          ><span data-label>Сборка</span></a
         >
       </div>
     </nav>
     <main>
-      <section class="left">
-        <h1>
+      <section class="left" data-zone="left" data-title="Порядок блоков">
+        <h1 data-item="logo" data-title="Название «Кипятильник»">
           <span class="logobox"
             ><img class="logo" src="logo.webp" alt="Кипятильник" /><img class="frost" src="logo_frost.webp" alt=""
           /></span>
         </h1>
-        <button class="b play" disabled>Играть · скоро</button>
-        <div class="social">
-          <a class="b" href="https://discord.gg/DsSb9G87R" target="_blank" rel="noopener"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <div class="zone join" data-item="big" data-zone="big" data-title="Большие кнопки" data-buttons>
+          <a class="b fill play" data-item="play" href="https://kip.easydonate.ru/" target="_blank" rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4v16l13-8z" /></svg
+            ><span data-label>Играть</span></a
+          >
+          <div class="b ip" data-item="ip" data-title="IP сервера" title="Нажмите, чтобы скопировать">
+            <span class="ip-text"
+              ><small role="status">IP сервера</small><code data-label>5.231.254.251:25648</code></span
+            >
+            <button type="button" aria-label="Скопировать IP сервера">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="copy" d="M9 9h11v11H9zM5 15H4V4h11v1" />
+                <path class="check" d="M5 13l5 5L20 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="zone social" data-item="small" data-zone="small" data-title="Маленькие кнопки" data-buttons>
+          <a class="b fill guide" data-item="guide" href="guide.html"
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14" /></svg
+            ><span data-label>Как играть</span></a
+          >
+          <a class="b" data-item="discord" href="https://discord.gg/DsSb9G87R" target="_blank" rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
               <path
                 d="M7 5 3 7 1 17l5 3 2-3h8l2 3 5-3-2-10-4-2-1 2H8zm1.5 6a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4zm7 0a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4z"
                 fill-rule="evenodd"
               /></svg
-            >Discord</a
+            ><span data-label>Discord</span></a
           >
-          <a class="b" href="https://t.me/kipyatilnikrp" target="_blank" rel="noopener"
-            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 22 3l-4 18-6-5-3 3v-5l9-8-11 7z" /></svg
-            >Telegram</a
+          <a class="b" data-item="telegram" href="https://t.me/kipyatilnikrp" target="_blank" rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M2 11 22 3l-4 18-6-5-3 3v-5l9-8-11 7z" /></svg
+            ><span data-label>Telegram</span></a
           >
         </div>
       </section>
@@ -71,6 +101,7 @@
           <span class="glow"></span
           ><img class="island" src="island.webp" alt="Парящий островок с деревом под куполом" />
         </div>
+        <div class="zone" data-zone="pic" data-title="Под картинкой" data-buttons></div>
       </section>
     </main>
   </body>

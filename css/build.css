@@ -28,17 +28,38 @@ summary {
 }
 
 .dl {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
 }
 .get {
-  display: inline-block;
-  background: linear-gradient(#7fd0ff, #3b8fe0);
-  color: #06213d;
-  font-weight: 700;
-  border: 0;
-  padding: 12px 24px;
+  flex: 1 1 320px;
+  gap: 16px;
+  padding: 14px 20px 17px 14px;
+  border-radius: calc(var(--radius) + 4px);
+  line-height: 1.3;
+}
+.get svg {
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: #14263c;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.get b,
+.get small {
+  display: block;
+}
+.get b {
+  font-size: 19px;
+}
+.get small {
+  font-size: 14px;
+  font-weight: 400;
 }
 .get[aria-disabled="true"] {
   opacity: 0.55;
@@ -80,7 +101,7 @@ ul {
 .mod:focus-visible,
 .mod.on {
   border-color: var(--accent);
-  box-shadow: 0 0 14px #5ad1ff66;
+  box-shadow: 0 0 14px #5ad1ff33;
   outline: none;
 }
 

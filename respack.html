@@ -12,46 +12,57 @@
   <body data-nobubbles>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="top">
-      <a class="b" href="index.html">← На главную</a><button class="b" id="mode" type="button"></button>
+      <div class="zone" data-zone="top" data-title="Кнопки сверху" data-buttons>
+        <a class="b" data-item="home" href="index.html"><span data-label>← На главную</span></a>
+      </div>
+      <button class="b" id="mode" type="button"></button>
     </div>
     <h1>KIPRP — ресурспак для Minecraft 26.2</h1>
-    <h2>Моды для лошадей</h2>
-    <div>
-      <p>Предметы из списка работают без модов. Моды <b>ETF</b> и <b>EMF</b> нужны только для лошадей-скелетов.</p>
-      <p>В сборке сервера эти моды уже есть. Ставить вручную:</p>
-      <ol>
-        <li>
-          Скачайте <a href="https://fabricmc.net/use/installer/">установщик Fabric</a>, запустите его, выберите Client и
-          версию 26.2, нажмите Install.
-        </li>
-        <li>
-          Скачайте <a href="https://modrinth.com/mod/entitytexturefeatures/versions">Entity Texture Features (ETF)</a> —
-          файл для <b>Fabric 26.2</b>.
-        </li>
-        <li>
-          Скачайте <a href="https://modrinth.com/mod/entity-model-features/versions">Entity Model Features (EMF)</a> —
-          файл для <b>Fabric 26.2</b>. Без ETF он не работает.
-        </li>
-        <li>Нажмите Win+R, введите <code>%appdata%\.minecraft</code> и нажмите Enter.</li>
-        <li>
-          Откройте папку <code>mods</code> (если её нет, создайте) и положите туда оба файла <code>.jar</code>. Не
-          распаковывайте их.
-        </li>
-        <li>В лаунчере выберите профиль <b>fabric-loader … 26.2</b> и запустите игру.</li>
-      </ol>
-      <h3>Как получить предмет</h3>
-      <p>
-        Переименуйте нужный предмет в наковальне. Нажмите на карточку, чтобы скопировать название. Оно пишется точно,
-        без номеров и лишних слов.
-      </p>
-    </div>
-    <main id="catalog"><p>Загружаю…</p></main>
-    <h2>Благодарности</h2>
-    <div>
-      <p>
-        Пак сделан для сервера <a href="https://t.me/kipyatilnikrp">Кипятильник</a>. Часть материалов заимствована из
-        ресурспака <a href="https://vk.com/ksepsp">КСЕПСП</a> и вдохновлена им.
-      </p>
+    <div data-zone="page" data-title="Порядок блоков">
+      <section data-item="horses" data-title="Моды для лошадей">
+        <h2>Моды для лошадей</h2>
+        <div>
+          <p>Предметы из списка работают без модов. Моды <b>ETF</b> и <b>EMF</b> нужны только для лошадей-скелетов.</p>
+          <p>В сборке сервера эти моды уже есть. Ставить вручную:</p>
+          <ol>
+            <li>
+              Скачайте <a href="https://fabricmc.net/use/installer/">установщик Fabric</a>, запустите его, выберите
+              Client и версию 26.2, нажмите Install.
+            </li>
+            <li>
+              Скачайте
+              <a href="https://modrinth.com/mod/entitytexturefeatures/versions">Entity Texture Features (ETF)</a> — файл
+              для <b>Fabric 26.2</b>.
+            </li>
+            <li>
+              Скачайте
+              <a href="https://modrinth.com/mod/entity-model-features/versions">Entity Model Features (EMF)</a> — файл
+              для <b>Fabric 26.2</b>. Без ETF он не работает.
+            </li>
+            <li>Нажмите Win+R, введите <code>%appdata%\.minecraft</code> и нажмите Enter.</li>
+            <li>
+              Откройте папку <code>mods</code> (если её нет, создайте) и положите туда оба файла <code>.jar</code>. Не
+              распаковывайте их.
+            </li>
+            <li>В лаунчере выберите профиль <b>fabric-loader … 26.2</b> и запустите игру.</li>
+          </ol>
+          <h3>Как получить предмет</h3>
+          <p>
+            Переименуйте нужный предмет в наковальне. Нажмите на карточку, чтобы скопировать название. Оно пишется
+            точно, без номеров и лишних слов.
+          </p>
+        </div>
+      </section>
+      <main id="catalog" data-item="catalog" data-title="Список предметов"><p>Загружаю…</p></main>
+      <section data-item="thanks" data-title="Благодарности">
+        <h2>Благодарности</h2>
+        <div>
+          <p>
+            Пак сделан для сервера <a href="https://t.me/kipyatilnikrp">Кипятильник</a>. Часть материалов заимствована
+            из ресурспака <a href="https://vk.com/ksepsp">КСЕПСП</a> и вдохновлена им.
+          </p>
+        </div>
+      </section>
     </div>
     <div id="toast" role="status"></div>
   </body>
