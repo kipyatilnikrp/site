@@ -230,10 +230,13 @@ footer {
 }
 .layer iframe {
   opacity: 0;
-  transition: opacity 0.2s;
 }
 .layer-page.ready iframe {
   opacity: 1;
+}
+/* маска выше страницы в 2,5 раза: вверху всё видно, внизу всё скрыто, между ними мягкий край */
+.layer-page.masked {
+  mask: linear-gradient(#000 40%, transparent 60%) 0 0 / 100% 250% no-repeat;
 }
 .layer-rim,
 .layer-label {
