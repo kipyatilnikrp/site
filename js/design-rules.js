@@ -13,6 +13,7 @@ export const COLORS = {
   guide: "Кнопка «Как играть»",
   mrpack: "Кнопка .mrpack",
   zip: "Кнопка .zip",
+  number: "Номера шагов в гайде",
 };
 
 export const isColor = (value) => /^#[0-9a-f]{6}$/i.test(value ?? "");

@@ -197,6 +197,87 @@ footer {
   list-style: none;
 }
 
+/* вкладки и окошко гайда поверх главной, см. js/tabs.js */
+.covered {
+  overflow: hidden;
+}
+.layer {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: var(--bg);
+  border: 0;
+  outline: 0;
+}
+.layer::backdrop {
+  background: none;
+}
+.layer.tab {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.layer-page,
+.layer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.layer iframe {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.layer-page.ready iframe {
+  opacity: 1;
+}
+.layer-rim,
+.layer-label {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.layer-rim {
+  border: 1px solid var(--accent);
+}
+.layer-label.b {
+  background: none;
+  border-color: transparent;
+}
+.layer.window {
+  inset: 0;
+  width: min(780px, 100% - 24px);
+  height: min(860px, 100% - 48px);
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 20px 70px #000a;
+  overflow: hidden;
+}
+.layer.window::backdrop {
+  background: #050b17b3;
+}
+.layer-close {
+  position: absolute;
+  top: 12px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.layer-close:hover {
+  border-color: var(--accent);
+}
+
 @keyframes glow {
   50% {
     opacity: 0.6;
