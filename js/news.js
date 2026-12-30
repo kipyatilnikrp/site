@@ -1,4 +1,5 @@
 import { $, el, lastSeenNews, loadNews, markNewsSeen } from "./common.js";
+import { whenShown } from "./tab-page.js";
 
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
@@ -32,7 +33,7 @@ const posts = await loadNews();
 const seen = lastSeenNews();
 if (posts.length) {
   $("list").replaceChildren(...posts.map((post) => renderPost(post, post.time > seen)));
-  markNewsSeen(posts[0].time);
+  whenShown.then(() => markNewsSeen(posts[0].time));
 } else {
   $("list").textContent = "Пока новостей нет.";
 }
