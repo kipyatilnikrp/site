@@ -53,6 +53,8 @@ jobs:
         if: steps.mods.outputs.cache-hit != 'true'
         run: python3 mods.py
 
+      - name: Версии стилей и скриптов
+        run: python3 stamp.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
