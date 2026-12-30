@@ -103,17 +103,44 @@ h1 {
   opacity: 0;
 }
 
+/* «Играть» и IP в один ряд, шириной с логотип */
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.join > * {
+  flex: 1 1 260px;
+}
 .play {
-  display: block;
-  width: 280px;
-  max-width: 100%;
-  margin: 22px auto;
-  padding: 14px;
-  font-weight: 700;
-  font-size: 18px;
-  background: linear-gradient(#7fd0ff, #3b8fe0);
-  color: #06213d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  font-weight: 800;
+  font-size: 21px;
+  color: #0d2b05;
+  background: linear-gradient(#b4f06a, #58bd2f);
   border: 0;
+  box-shadow:
+    inset 0 2px #ffffff80,
+    inset 0 -5px #2f7d17,
+    0 0 22px #7dff6a59;
+}
+.play svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+a.play:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 2px #ffffff80,
+    inset 0 -5px #2f7d17,
+    0 0 32px #7dff6a99;
 }
 
 /* IP сервера: нажатие копирует, текст можно выделить и руками */
@@ -122,9 +149,6 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  width: 280px;
-  max-width: 100%;
-  margin: 0 auto;
   padding: 8px 8px 8px 16px;
   text-align: left;
 }

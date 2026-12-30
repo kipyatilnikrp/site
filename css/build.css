@@ -29,31 +29,39 @@ summary {
 
 .dl {
   display: flex;
-  gap: 10px;
+  gap: 14px;
+  margin: 18px 0;
   flex-wrap: wrap;
 }
 .get {
-  flex: 0 1 290px;
+  flex: 1 1 320px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px 12px 12px;
-  border-radius: 14px;
+  gap: 16px;
+  padding: 14px 20px 18px 14px;
+  border: 0;
+  border-radius: 16px;
   line-height: 1.3;
+  color: #06213d;
+  background: linear-gradient(#a3e0ff, #3f9bee);
+  box-shadow:
+    inset 0 2px #ffffff80,
+    inset 0 -5px #2263a8,
+    0 0 22px #5ad1ff59;
   transition:
     transform 0.15s,
-    border-color 0.15s,
+    filter 0.15s,
     box-shadow 0.15s;
 }
 .get svg {
   flex: none;
-  width: 46px;
-  height: 46px;
-  padding: 11px;
-  border-radius: 11px;
-  background: linear-gradient(#7fd0ff, #3b8fe0);
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0b2547;
   fill: none;
-  stroke: #06213d;
+  stroke: #a3e0ff;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -62,24 +70,25 @@ summary {
 .get small {
   display: block;
 }
+.get b {
+  font-size: 19px;
+}
 .get small {
-  color: var(--muted);
+  font-size: 14px;
+  color: #0b2f57;
 }
 .get[href]:hover,
 .get[href]:focus-visible {
   transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 0 18px #5ad1ff66;
-  outline: none;
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px #ffffff80,
+    inset 0 -5px #2263a8,
+    0 0 32px #5ad1ff99;
 }
 .get[aria-disabled="true"] {
   opacity: 0.55;
   cursor: default;
-}
-@media (max-width: 640px) {
-  .get {
-    flex: 1 1 100%;
-  }
 }
 
 ul {
