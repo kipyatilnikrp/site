@@ -1,0 +1,9 @@
+{
+  // Копия сайта на Cloudflare. Основной сайт публикует GitHub Pages (.github/workflows/site.yml).
+  "name": "site",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  // Без этого блока Cloudflare не собирает ветки и пулреквесты
+  "previews": {}
+}
