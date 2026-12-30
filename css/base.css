@@ -11,12 +11,15 @@
 
   /* цветные кнопки: класс .fill красит кнопку в --c */
   --play: #79c10f;
-  --guide: #d5e7fb;
+  --guide: #388abc;
   --mrpack: #b0e8bb;
   --zip: #bdd1f4;
   --number: #f0f4ff; /* кружки с номерами шагов в гайде */
 
   --radius: 12px;
+}
+.winter {
+  --guide: #d5e7fb;
 }
 * {
   box-sizing: border-box;

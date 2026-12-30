@@ -32,6 +32,13 @@ export function safeHref(value) {
   }
 }
 
+/** Дописывает https://, если его забыли: t.me/name → https://t.me/name. Страницы сайта (build.html) не трогает. */
+export function fixHref(value) {
+  const href = value.trim();
+  const isSite = /^[\w-]+(\.[\w-]+)+(:\d+)?([/?#]|$)/.test(href) && !/^[\w-]+\.html([?#]|$)/.test(href);
+  return isSite ? `https://${href}` : href;
+}
+
 /** Число в границах; если это не число, возвращает null. */
 export const clamp = (value, min, max) =>
   typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : null;
