@@ -38,8 +38,8 @@ button {
   background: #1b355c;
 }
 button.main {
-  background: linear-gradient(#7fd0ff, #3b8fe0);
-  color: #06213d;
+  background: var(--blue);
+  color: #fff;
   font-weight: 700;
   border: 0;
 }
@@ -48,7 +48,7 @@ button:disabled {
 }
 nav button.on {
   border-color: var(--accent);
-  box-shadow: 0 0 10px #5ad1ff66;
+  box-shadow: 0 0 10px #5ad1ff33;
 }
 .row {
   display: flex;
