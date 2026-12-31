@@ -2,7 +2,8 @@
 import { $, cleanText, loadJson, pageName, storage } from "./common.js";
 import { applyDesign } from "./design.js";
 import { clamp, isImage } from "./design-rules.js";
-import { setSnowAmount, setWinter } from "./effects.js";
+import { setBubbles, setSnowAmount, setWinter } from "./effects.js";
+import { applyEvents } from "./event.js";
 
 const CACHE_KEY = "kip-site";
 const DEFAULT_SNOW = 90;
@@ -66,11 +67,15 @@ function applyTexts(map) {
 function applySettings(settings, { urls = {}, previewing = false } = {}) {
   applyWinter(settings.winter !== false);
   setSnowAmount(clamp(settings.snow, 0, 250) ?? DEFAULT_SNOW);
+  setBubbles(settings.bubbles !== false);
   document.documentElement.classList.toggle("noglow", settings.glow === false);
+  document.documentElement.classList.toggle("noaurora", settings.aurora === false);
   setImage("img.logo", settings.logo, urls);
   setImage("img.frost", settings.logoWinter || settings.logo, urls);
-  setImage("img.island", settings.hero, urls);
+  setImage("img.island.cold", settings.hero, urls);
+  setImage("img.island.warm", settings.heroStd, urls);
   applyDesign(settings, { urls, previewing });
+  applyEvents(settings.events, urls);
   applyTexts(settings.texts?.[pageName()]);
 }
 

@@ -12,7 +12,27 @@
   <body>
     <canvas id="fx" aria-hidden="true"></canvas>
     <nav>
-      <button class="b" id="mode" type="button"></button>
+      <div class="corner">
+        <div class="zone" data-zone="event" data-title="Ивент" data-buttons>
+          <a class="b event" data-item="event" data-title="Кнопка ивента" href="event.html" hidden
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path
+                d="M7.500 9 3 21l12-4.500zM5.500 14.500l4 4M13 9c0-2 1.500-2.500 1-5M15.500 11.500c2-2 4 0 5.500-1.500"
+              />
+              <path d="M18.500 4.500v.01M9 3.500v.01M20.500 15v.01" stroke-width="2.800" /></svg
+            ><span class="event-text"><b class="event-title"></b><small class="event-time"></small></span
+          ></a>
+        </div>
+        <button class="b" id="mode" type="button"></button>
+      </div>
       <div class="zone" data-zone="top" data-title="Меню сверху" data-buttons>
         <a class="b" id="newsbtn" data-item="news" href="news.html"
           ><svg
@@ -99,7 +119,11 @@
       <section class="stage">
         <div class="isle">
           <span class="glow"></span
-          ><img class="island" src="island.webp" alt="Парящий островок с деревом под куполом" />
+          ><img class="island warm" src="island_std.webp" alt="Парящий островок с деревом под куполом" /><img
+            class="island cold"
+            src="island.webp"
+            alt=""
+          />
         </div>
         <div class="zone" data-zone="pic" data-title="Под картинкой" data-buttons></div>
       </section>

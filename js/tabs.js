@@ -1,11 +1,11 @@
 /* Вкладки на главной: рамка кнопки растягивается на весь экран, внутри страница сайта.
-   Гайд открывается окошком. Адрес не меняется, кнопка «Назад» закрывает вкладку.
+   Гайд и ивент открываются окошком. Адрес не меняется, кнопка «Назад» закрывает вкладку.
    Со стороны самой страницы этим занимается tab-page.js. */
 import { el } from "./common.js";
 import { pauseEffects } from "./effects.js";
 
 const TABS = ["news", "respack", "build"];
-const WINDOWS = ["guide"];
+const WINDOWS = ["guide", "event"];
 const DURATION = 560;
 const REVEAL_DELAY = 260; // содержимое начинает проявляться, пока рамка ещё растёт
 const REVEAL_TIME = 900;

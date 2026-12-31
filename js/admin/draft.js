@@ -1,7 +1,7 @@
 /* Черновик настроек сайта (site.json): правки, отмена шагов, публикация */
 import { isImage } from "../design-rules.js";
 import { readJson, updateJson, writeFile } from "./github.js";
-import { prepareImage } from "./ui.js";
+import { prepareImage, prepareVideo } from "./ui.js";
 
 const FILE = "site.json";
 const MERGE_TIME = 800; // правки одного поля чаще этого считаем одним шагом
@@ -71,9 +71,18 @@ export function replaceDraft(settings) {
 export const discard = () => replaceDraft(saved);
 
 /** Запоминает картинку до публикации и возвращает её будущий путь. */
-export async function addImage(file, name) {
-  const path = `custom/${name}-${Date.now()}.png`;
-  images.set(path, { base64: await prepareImage(file, "image/png"), url: URL.createObjectURL(file) });
+export async function addImage(file, name, { photo = false } = {}) {
+  // фотографии в JPEG в несколько раз легче, а логотипам нужна прозрачность из PNG
+  const path = `custom/${name}-${Date.now()}.${photo ? "jpg" : "png"}`;
+  const base64 = await (photo ? prepareImage(file, "image/jpeg", "#12233f") : prepareImage(file, "image/png"));
+  images.set(path, { base64, url: URL.createObjectURL(file) });
+  return path;
+}
+
+export async function addVideo(file, name) {
+  const { base64, extension } = await prepareVideo(file);
+  const path = `custom/${name}-${Date.now()}.${extension}`;
+  images.set(path, { base64, url: URL.createObjectURL(file) });
   return path;
 }
 

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" class="winter">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Кипятильник — ивенты</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/event.css" />
+    <script type="module" src="js/site.js"></script>
+  </head>
+  <body data-calm>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="top">
+      <div class="zone" data-zone="top" data-title="Кнопки сверху" data-buttons>
+        <a class="b" data-item="home" href="index.html"><span data-label>← На главную</span></a>
+      </div>
+      <button class="b" id="mode" type="button"></button>
+    </div>
+    <main id="events">
+      <h1>Ивенты</h1>
+      <div id="event-tabs" hidden>
+        <button type="button" data-events="main" id="tab-main">Ближайший</button>
+        <button type="button" data-events="soon">Будущие <i></i></button>
+        <button type="button" data-events="past">Прошедшие <i></i></button>
+      </div>
+      <div id="events-main"></div>
+      <div id="events-soon" hidden></div>
+      <div id="events-past" hidden></div>
+      <p id="event-none" hidden>Сейчас ивентов нет. О новых расскажем здесь и в новостях.</p>
+    </main>
+    <div class="zone" data-zone="bottom" data-title="Кнопки под описанием" data-buttons></div>
+  </body>
+</html>

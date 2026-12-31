@@ -1,0 +1,190 @@
+body {
+  max-width: 760px;
+}
+#events {
+  margin-top: 16px;
+}
+.in-window body {
+  padding-top: 20px;
+}
+.in-window #events {
+  margin-top: 0;
+}
+h1 {
+  margin: 0 48px 14px 0;
+  font-size: 22px;
+}
+
+/* вкладки: ближайший ивент главный, остальные спокойнее */
+#event-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+#event-tabs button {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  cursor: pointer;
+}
+#event-tabs button:hover {
+  color: var(--text);
+}
+#event-tabs [aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 700;
+  background: var(--card);
+  border-color: var(--line);
+}
+#event-tabs i {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  overflow-wrap: anywhere;
+}
+.main {
+  padding: 18px 20px;
+}
+.main.live {
+  border-color: var(--play);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--play) 30%, transparent);
+}
+/* ивент от админов: золотой */
+.main.vip {
+  border-color: var(--gold);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.card.vip {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mark {
+  padding: 3px 12px;
+  font-size: 14px;
+  color: #2b1d00;
+  background: var(--gold);
+  border: 1px solid transparent;
+  border-radius: 99px;
+}
+.card .mark {
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.event-media {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto 16px;
+  border-radius: var(--radius);
+}
+.main img.event-media {
+  width: 100%;
+  object-fit: contain;
+  background: #0003;
+}
+.main .event-media,
+.main .clip video {
+  max-height: min(40vh, 340px); /* чтобы время и координаты были видны без прокрутки */
+}
+.step h2 {
+  margin: 10px 0 14px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.step h3 {
+  margin: 18px 0 6px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.countdown {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-variant-numeric: tabular-nums;
+}
+.live .countdown {
+  color: #14263c;
+  background: color-mix(in srgb, var(--play) 80%, #fff);
+  border-color: transparent;
+}
+
+/* основное: когда, кто, где */
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.info > div {
+  padding: 10px 14px;
+  background: #ffffff0d;
+  border-radius: var(--radius);
+}
+.info dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.info dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.info small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* будущие и прошедшие */
+.card {
+  margin: 0 0 10px;
+}
+.card summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+.card summary::-webkit-details-marker {
+  display: none;
+}
+.card summary span,
+.card .countdown {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  border: 0;
+}
+.card .body {
+  padding: 4px 16px 16px;
+}
+.past:not([open]) {
+  opacity: 0.72;
+}
+
+.zone[data-zone="bottom"] {
+  margin-top: 16px;
+}

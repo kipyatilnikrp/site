@@ -3,12 +3,14 @@ import { $ } from "../common.js";
 import { addImage, change, getDraft, onDraft } from "./draft.js";
 import { run } from "./ui.js";
 
-const IMAGES = ["hero", "logo", "logoWinter"];
+const IMAGES = ["hero", "heroStd", "logo", "logoWinter"];
 
 function render() {
   const draft = getDraft();
   $("winter").checked = draft.winter !== false;
   $("glow").checked = draft.glow !== false;
+  $("aurora").checked = draft.aurora !== false;
+  $("bubbles").checked = draft.bubbles !== false;
   $("snow").value = draft.snow ?? 90;
   $("radius").value = draft.radius ?? 12;
   const banner = draft.banner ?? {};
@@ -25,6 +27,8 @@ const setBanner = (name, value) => change((draft) => ((draft.banner ??= {})[name
 export function initLook() {
   $("winter").onchange = () => set("winter", $("winter").checked);
   $("glow").onchange = () => set("glow", $("glow").checked);
+  $("aurora").onchange = () => set("aurora", $("aurora").checked);
+  $("bubbles").onchange = () => set("bubbles", $("bubbles").checked);
   $("snow").oninput = () => set("snow", Number($("snow").value));
   $("radius").oninput = () => set("radius", Number($("radius").value));
   for (const key of IMAGES) {

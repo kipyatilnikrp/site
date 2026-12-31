@@ -21,6 +21,30 @@ export const isColor = (value) => /^#[0-9a-f]{6}$/i.test(value ?? "");
 /** Своя картинка: только файл из папки custom/. */
 export const isImage = (value) => /^custom\/[\w.-]+$/.test(value ?? "");
 
+export const isVideo = (path) => /\.(mp4|webm|mov)$/i.test(path ?? "");
+
+/** Сколько часов после начала ивент считается идущим, если не указано другое. */
+export const EVENT_HOURS = 2;
+
+/** { phase: "soon" | "live" | "past", left, end }. null, если ивент скрыт или не заполнен. */
+export function eventState(event, now = Date.now()) {
+  const start = Date.parse(event?.start ?? "");
+  if (!event || event.on === false || !String(event.title ?? "").trim() || Number.isNaN(start)) return null;
+  const end = start + (clamp(event.hours, 0.1, 240) ?? EVENT_HOURS) * 3600e3;
+  if (now >= end) return { phase: "past", left: 0, end };
+  return now < start ? { phase: "soon", left: start - now, end } : { phase: "live", left: end - now, end };
+}
+
+/** main: идущий или ближайший ивент, soon: остальные будущие, past: прошедшие, свежие первыми. */
+export function sortEvents(events, now = Date.now()) {
+  const list = (Array.isArray(events) ? events : [])
+    .filter((event) => eventState(event, now))
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const isPast = (event) => eventState(event, now).phase === "past";
+  const [main = null, ...soon] = list.filter((event) => !isPast(event));
+  return { main, soon, past: list.filter(isPast).reverse() };
+}
+
 /** Возвращает адрес, если по нему можно безопасно перейти, иначе пустую строку. */
 export function safeHref(value) {
   if (typeof value !== "string" || !value.trim()) return "";

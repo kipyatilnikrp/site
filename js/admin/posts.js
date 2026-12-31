@@ -1,7 +1,7 @@
-/* Вкладка «Новости»: posts.json и картинки в posts/ */
+/* Вкладка «Новости»: posts.json, картинки и видео в posts/ */
 import { $, el } from "../common.js";
 import { deleteFile, imageUrl, readJson, updateJson, writeFile } from "./github.js";
-import { prepareImage, run, say } from "./ui.js";
+import { prepareImage, prepareVideo, run, say, toLocalInput } from "./ui.js";
 
 const FILE = "posts.json";
 let posts = [];
@@ -17,10 +17,12 @@ async function changePosts(change, message) {
   render();
 }
 
-/** Новость уже сохранена, поэтому неудача с удалением картинки не ошибка. */
-async function removeImages(paths = []) {
-  for (const path of paths) await deleteFile(path, "удалить картинку").catch(() => {});
+/** Новость уже сохранена, поэтому неудача с удалением файла не ошибка. */
+async function removeFiles(paths) {
+  for (const path of paths) await deleteFile(path, "удалить файл новости").catch(() => {});
 }
+
+const filesOf = (post) => [...(post?.images ?? []), ...(post?.video ? [post.video] : [])];
 
 function resetForm() {
   editing = null;
@@ -28,11 +30,6 @@ function resetForm() {
   $("title").textContent = "Новый пост";
   $("send").textContent = "Опубликовать";
   $("cancel").hidden = true;
-}
-
-/** Дата в виде, который понимает поле datetime-local (местное время). */
-function toLocalInput(date) {
-  return new Date(date - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 }
 
 function startEditing(post) {
@@ -50,7 +47,7 @@ function deletePost(post) {
     "Удаляю…",
     async () => {
       await changePosts((list) => list.filter((p) => p.id !== post.id), "удалить новость");
-      await removeImages(post.images);
+      await removeFiles(filesOf(post));
     },
     "Удалено. На сайте пропадёт через 1–2 минуты.",
   );
@@ -81,6 +78,20 @@ function preview(path) {
   return image;
 }
 
+/** Видео большое, поэтому загружаем его, только если попросили. */
+function videoPreview(path) {
+  const button = el("button", { type: "button" }, "▶ Показать видео");
+  button.onclick = async () => {
+    button.textContent = "Загружаю…";
+    try {
+      button.replaceWith(el("video", { src: await imageUrl(path), controls: true }));
+    } catch {
+      button.textContent = "Не получилось загрузить видео";
+    }
+  };
+  return button;
+}
+
 function renderPost(post) {
   const date = new Date(post.date);
   const label = (date > Date.now() ? "⏳ Выйдет " : "") + date.toLocaleString("ru-RU");
@@ -89,6 +100,7 @@ function renderPost(post) {
     { className: "card" },
     el("small", {}, label),
     ...(post.images ?? []).map(preview),
+    ...(post.video ? [videoPreview(post.video)] : []),
     el("div", { className: "text" }, post.text),
     el(
       "div",
@@ -103,22 +115,28 @@ function render() {
   $("posts").replaceChildren(...posts.map(renderPost));
 }
 
-async function savePost(text, photo, when, old) {
+async function savePost(text, photo, clip, when, old) {
   let images = old?.images ?? [];
+  let video = old?.video;
+  const ready = clip && (await prepareVideo(clip)); // проверяем до загрузки картинки
   if (photo) {
     const path = `posts/${Date.now()}.jpg`;
     await writeFile(path, await prepareImage(photo, "image/jpeg", "#12233f"), "картинка новости");
     images = [path];
   }
+  if (ready) {
+    video = `posts/${Date.now()}.${ready.extension}`;
+    await writeFile(video, ready.base64, "видео новости");
+  }
   const id = old?.id ?? Date.now();
   const date = when || old?.date || new Date().toISOString();
-  const post = { id, date, text, images };
+  const post = { id, date, text, images, ...(video && { video }) };
   await changePosts(
     (list) => (list.some((p) => p.id === id) ? list.map((p) => (p.id === id ? post : p)) : [post, ...list]),
     old ? "изменить новость" : "новая новость",
   );
   resetForm();
-  if (photo) await removeImages(old?.images);
+  await removeFiles(filesOf(old).filter((path) => !filesOf(post).includes(path)));
 }
 
 export function initPosts() {
@@ -127,12 +145,13 @@ export function initPosts() {
     e.preventDefault();
     const text = $("text").value.trim();
     const [photo] = $("photo").files;
+    const [clip] = $("video").files;
     const when = $("when").value && new Date($("when").value).toISOString();
     const old = posts.find((p) => p.id === editing);
-    if (!text && !photo && !old?.images?.length) return say("Напишите текст или выберите картинку.");
+    if (!text && !photo && !clip && !filesOf(old).length) return say("Напишите текст, выберите картинку или видео.");
     run(
-      "Публикую…",
-      () => savePost(text, photo, when, old),
+      clip ? "Загружаю видео, это может занять пару минут…" : "Публикую…",
+      () => savePost(text, photo, clip, when, old),
       "Готово! На сайте появится через 1–2 минуты, нажимать ничего не нужно.",
     );
   };

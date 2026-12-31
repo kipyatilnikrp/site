@@ -1,9 +1,10 @@
 /* Фон страницы. Зимой снег поверх всего, иначе пузыри кипящей воды позади.
-   На страницах с <body data-nobubbles> пузырей нет. */
+   На страницах с <body data-calm> пузырей меньше и они бледнее: там много текста. */
 import { $, storage } from "./common.js";
 
 const MODE_KEY = "kip-mode"; // "snow" или "std"
 const FRAME = 1000 / 60; // скорости ниже заданы на кадр при 60 Гц
+const SWITCH_TIME = 900; // как у ::view-transition в css/base.css
 const FLAKE_SCALE = 3;
 const PUSH_RADIUS = 110; // на каком расстоянии курсор расталкивает пузыри
 
@@ -11,9 +12,10 @@ const canvas = $("fx");
 const ctx = canvas.getContext("2d");
 const modeButton = $("mode");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const bubblesAllowed = !document.body.hasAttribute("data-nobubbles");
+const calm = document.body.hasAttribute("data-calm");
 const mouse = { x: -999, y: -999 };
 let winter = storage.get(MODE_KEY) !== "std";
+let snowPart = Number(winter); // 1: только снег, 0: только пузыри, между ними плавная смена
 
 /* --- Где снег не рисуем: карточки, кнопки и текст, чтобы их можно было читать --- */
 const BOXES = ".b, .mod, .item, details, .logobox, article, .step, .banner, .extra";
@@ -73,7 +75,7 @@ const flakes = Array.from({ length: MAX_FLAKES }, (_, i) => ({
 function drawSnow(time, frames) {
   if (masksDirty) measureMasks();
   const height = canvas.height + 12;
-  ctx.globalAlpha = 0.85;
+  ctx.globalAlpha = 0.85 * snowPart;
   for (const f of flakes.slice(0, flakeCount)) {
     f.y = (f.y + (f.speed * frames) / height) % 1;
     const x = f.x * canvas.width + Math.sin(time / 1200 + f.phase) * 14;
@@ -88,7 +90,9 @@ function drawSnow(time, frames) {
 }
 
 /* --- Пузыри --- */
-const bubbles = Array.from({ length: 46 }, () => ({
+const BUBBLE_ALPHA = calm ? 0.55 : 1;
+let bubblesOn = true;
+const bubbles = Array.from({ length: calm ? 28 : 46 }, () => ({
   x: Math.random(),
   y: Math.random(),
   speed: 0.5 + Math.random() * 1.4,
@@ -101,20 +105,19 @@ function drawBubbles(time, frames) {
   ctx.strokeStyle = "#8fd8ff";
   ctx.fillStyle = "#d9f4ff";
   ctx.lineWidth = 2;
+  const height = canvas.height + 40;
   for (const b of bubbles) {
-    b.y -= (b.speed * frames) / canvas.height;
-    if (b.y < -0.05) {
-      b.y = 1.05;
-      b.x = Math.random();
-    }
+    b.y = (b.y - (b.speed * frames) / height + 1) % 1;
     const x = b.x * canvas.width + Math.sin(time / 500 + b.phase) * 6 + b.push;
-    const y = b.y * canvas.height;
+    // как и снежинки, прокручиваются вместе со страницей
+    const y = ((((b.y * height - scrollY) % height) + height) % height) - 20;
     const distance = Math.hypot(x - mouse.x, y - mouse.y);
     if (distance < PUSH_RADIUS) b.push += (x < mouse.x ? -1 : 1) * (PUSH_RADIUS - distance) * 0.03 * frames;
     b.push *= 0.95 ** frames;
 
     const shine = Math.max(2, b.size / 4);
-    ctx.globalAlpha = 0.12 + 0.5 * Math.max(0, Math.min(1, b.y * 1.3)); // к верху тают
+    const rise = Math.max(0, Math.min(1, (y / canvas.height) * 1.3)); // к верху тают
+    ctx.globalAlpha = BUBBLE_ALPHA * (1 - snowPart) * (0.12 + 0.5 * rise);
     ctx.strokeRect(x, y, b.size, b.size);
     ctx.fillRect(x + 3, y + 3, shine, shine);
   }
@@ -136,10 +139,12 @@ function draw(now) {
   lastTime = now;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = false;
-  if (winter) drawSnow(time, frames);
-  else if (bubblesAllowed) drawBubbles(time, frames);
+  const step = still ? 1 : (frames * FRAME) / SWITCH_TIME;
+  snowPart = winter ? Math.min(1, snowPart + step) : Math.max(0, snowPart - step);
+  if (bubblesOn && snowPart < 1) drawBubbles(time, frames);
+  if (snowPart > 0) drawSnow(time, frames); // последним: он очищает места под карточками и текстом
   ctx.globalAlpha = 1;
-  if (!still && (winter || bubblesAllowed)) requestDraw();
+  if (!still && (snowPart > 0 || winter || bubblesOn)) requestDraw();
 }
 
 /* --- Управление --- */
@@ -152,8 +157,20 @@ export function setWinter(on, { remember = true } = {}) {
   layoutChanged();
 }
 
+/** Меняет вид страницы плавно, если браузер это умеет. */
+function smoothly(change) {
+  if (still || !document.startViewTransition) return change();
+  const { ready, finished } = document.startViewTransition(change);
+  for (const promise of [ready, finished]) promise.catch(() => {}); // кнопку нажали ещё раз
+}
+
 export function setSnowAmount(count) {
   flakeCount = Math.min(count, MAX_FLAKES);
+  requestDraw();
+}
+
+export function setBubbles(on) {
+  bubblesOn = on;
   requestDraw();
 }
 
@@ -186,9 +203,15 @@ export function startEffects() {
   });
   // снег переключили во вкладке или в другом окне
   addEventListener("storage", (e) => {
-    if (e.key === MODE_KEY && !modeButton?.hidden) setWinter(e.newValue !== "std", { remember: false });
+    if (e.key !== MODE_KEY || modeButton?.hidden) return;
+    const change = () => setWinter(e.newValue !== "std", { remember: false });
+    if (paused)
+      change(); // страница под вкладкой не видна
+    else smoothly(change);
   });
-  if (modeButton) modeButton.onclick = () => setWinter(!winter);
+  if (modeButton) {
+    modeButton.onclick = () => smoothly(() => setWinter(!winter));
+  }
   resize();
   setWinter(winter);
 }

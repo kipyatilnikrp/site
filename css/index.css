@@ -73,7 +73,6 @@ h1:not(:last-child) {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1s;
 }
 .winter .logobox .frost {
   opacity: 1;
@@ -105,6 +104,83 @@ h1:not(:last-child) {
   gap: 14px;
   justify-content: center;
 }
+/* левый верхний угол: ивент и переключатель снега */
+.corner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+nav {
+  align-items: center;
+}
+
+/* кнопка ивента: ростом с соседние, название главное, время под ним спокойнее */
+html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.event {
+  --mark: var(--play);
+  gap: 10px;
+  max-width: min(100%, 380px);
+  padding: 4px 16px 4px 12px;
+  text-align: left;
+}
+.event svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+.event-text {
+  min-width: 0;
+}
+.event-title {
+  display: block;
+  font-size: 15px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+}
+.event-time {
+  display: block;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* ивент от админов: золотой */
+.event.vip {
+  --mark: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.event.vip:not(.fill) {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--gold) 26%, var(--card)), var(--card) 75%);
+}
+.event.live {
+  border-color: var(--mark);
+  animation: live 1.8s ease-in-out infinite;
+}
+.event:is(.vip, .live) :is(svg, .event-time) {
+  color: color-mix(in srgb, var(--mark) 70%, #fff);
+}
+.event.fill :is(svg, .event-time) {
+  color: inherit;
+}
+@keyframes live {
+  from,
+  to {
+    box-shadow:
+      0 0 0 1px var(--mark),
+      0 0 8px color-mix(in srgb, var(--mark) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--mark),
+      0 0 26px color-mix(in srgb, var(--mark) 65%, transparent);
+  }
+}
+
 .zone[data-zone="pic"] {
   justify-content: center;
   margin-top: 14px;
@@ -127,6 +203,20 @@ h1:not(:last-child) {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 0 10px #6dff9026);
+}
+/* зимний островок лежит поверх обычного, переключаются плавно, как название */
+.island.cold {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.winter .island.cold {
+  opacity: 1;
+}
+.winter .island.warm {
+  opacity: 0;
 }
 .glow {
   position: absolute;
@@ -297,6 +387,7 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .isle,
+  .event.live,
   .glow {
     animation: none;
   }

@@ -14,7 +14,7 @@ article.new {
   border-color: var(--accent);
   box-shadow: 0 0 18px #5ad1ff77;
 }
-article img {
+article :is(img, video) {
   display: block;
   max-width: 100%;
   border-radius: 10px;
@@ -22,9 +22,6 @@ article img {
 }
 article div {
   margin-top: 8px;
-}
-.text {
-  white-space: pre-wrap;
 }
 .tag {
   background: #7dff9a;

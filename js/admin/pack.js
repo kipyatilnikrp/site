@@ -1,18 +1,9 @@
 /* Вкладка «Сборка»: замена KIPRP.mrpack */
 import { $ } from "../common.js";
 import { replaceFile } from "./github.js";
-import { run, say } from "./ui.js";
+import { readBase64, run, say } from "./ui.js";
 
 const MAX_SIZE = 20e6;
-
-function readBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(",")[1]);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-}
 
 async function replacePack(file) {
   await replaceFile("KIPRP.mrpack", await readBase64(file), "новая сборка");
