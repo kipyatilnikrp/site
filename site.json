@@ -1,1 +1,17 @@
-{}
+{
+ "banner": {
+  "text": "",
+  "on": false
+ },
+ "events": [
+  {
+   "id": "emyc1fra1",
+   "title": "новый год",
+   "host": "мистер н",
+   "place": "x 2, y 24",
+   "media": "custom/event-1798750276278.jpg",
+   "text": "придурки праздунуют",
+   "start": "2026-12-31T20:53:00.000Z"
+  }
+ ]
+}
