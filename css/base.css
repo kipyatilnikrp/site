@@ -16,6 +16,8 @@
   --zip: #bdd1f4;
   --number: #f0f4ff; /* кружки с номерами шагов в гайде */
 
+  --gold: #f0bf4c; /* ивенты от админов */
+
   --radius: 12px;
 }
 .winter {
@@ -55,6 +57,16 @@ a {
 /* переключение снега: вся страница плавно меняется целиком, см. js/effects.js */
 ::view-transition {
   pointer-events: none;
+}
+/* снег и пузыри в смешивании не участвуют: холст продолжает рисовать и меняет их сам */
+#fx {
+  view-transition-name: fx;
+}
+::view-transition-old(fx) {
+  display: none;
+}
+::view-transition-new(fx) {
+  animation: none;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -227,6 +239,53 @@ a.fill:hover {
 /* страница открыта окошком поверх главной: своё управление там не нужно */
 .in-window :is([data-item="home"], #mode, #fx) {
   display: none;
+}
+
+/* видео: затемнённый кадр с кнопкой пуска, управление появляется после нажатия */
+.clip {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.clip :is(video, img) {
+  display: block;
+  max-width: 100%;
+  max-height: min(70vh, 640px); /* высокое видео целиком помещается на экран */
+  margin: 0;
+  border-radius: inherit;
+}
+.clip-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  background: #0006;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.clip-play svg {
+  width: 72px;
+  height: 72px;
+  max-width: 40%;
+  fill: #fff;
+  opacity: 0.75;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.clip:hover .clip-play {
+  background: #0004;
+}
+.clip:hover svg {
+  opacity: 0.95;
+  transform: scale(1.06);
 }
 
 /* своя картинка и объявление из админ-панели */

@@ -1,5 +1,5 @@
 /* Ивенты из админ-панели: кнопка с обратным отсчётом на главной и страница event.html */
-import { $, el, textWithLinks } from "./common.js";
+import { $, el, textWithLinks, videoPlayer } from "./common.js";
 import { eventState, isImage, isVideo, sortEvents } from "./design-rules.js";
 
 const TICK = 1000;
@@ -56,6 +56,7 @@ function updateButton(event) {
   button.hidden = buttonHidden || !event;
   if (!event) return;
   button.classList.toggle("live", eventState(event).phase === "live");
+  button.classList.toggle("vip", event.admin === true);
   setText(button.querySelector(".event-title"), event.title);
   setText(button.querySelector(".event-time"), timeText(event));
 }
@@ -67,9 +68,7 @@ function mediaNode(event) {
   const src = mediaSrc(event);
   if (!src) return "";
   if (!mediaNodes.has(src)) {
-    const node = isVideo(event.media)
-      ? el("video", { src, controls: true, playsInline: true, preload: "metadata" })
-      : el("img", { src, alt: "" });
+    const node = isVideo(event.media) ? videoPlayer(src) : el("img", { src, alt: "" });
     node.classList.add("event-media");
     mediaNodes.set(src, node);
   }
@@ -105,12 +104,14 @@ function countdown(event) {
   return node;
 }
 
+const adminMark = (event) => (event.admin ? [el("b", { className: "mark" }, "Админский ивент")] : []);
+
 function mainEvent(event) {
   return el(
     "article",
-    { className: `step main${eventState(event).phase === "live" ? " live" : ""}` },
+    { className: `step main${eventState(event).phase === "live" ? " live" : ""}${event.admin ? " vip" : ""}` },
     mediaNode(event),
-    countdown(event),
+    el("div", { className: "marks" }, countdown(event), ...adminMark(event)),
     el("h2", {}, event.title),
     infoList(event),
     ...details(event),
@@ -122,11 +123,11 @@ function listedEvent(event, isPast) {
   const body = el("div", { className: "body" });
   const card = el(
     "details",
-    { className: `step card${isPast ? " past" : ""}` },
+    { className: `step card${isPast ? " past" : ""}${event.admin ? " vip" : ""}` },
     el(
       "summary",
       {},
-      el("b", {}, event.title),
+      el("b", {}, event.title, ...adminMark(event)),
       isPast ? el("span", {}, shortDate.format(new Date(event.start))) : countdown(event),
     ),
     body,

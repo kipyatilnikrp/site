@@ -4,6 +4,7 @@ import { $, storage } from "./common.js";
 
 const MODE_KEY = "kip-mode"; // "snow" или "std"
 const FRAME = 1000 / 60; // скорости ниже заданы на кадр при 60 Гц
+const SWITCH_TIME = 900; // как у ::view-transition в css/base.css
 const FLAKE_SCALE = 3;
 const PUSH_RADIUS = 110; // на каком расстоянии курсор расталкивает пузыри
 
@@ -14,6 +15,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const calm = document.body.hasAttribute("data-calm");
 const mouse = { x: -999, y: -999 };
 let winter = storage.get(MODE_KEY) !== "std";
+let snowPart = Number(winter); // 1: только снег, 0: только пузыри, между ними плавная смена
 
 /* --- Где снег не рисуем: карточки, кнопки и текст, чтобы их можно было читать --- */
 const BOXES = ".b, .mod, .item, details, .logobox, article, .step, .banner, .extra";
@@ -73,7 +75,7 @@ const flakes = Array.from({ length: MAX_FLAKES }, (_, i) => ({
 function drawSnow(time, frames) {
   if (masksDirty) measureMasks();
   const height = canvas.height + 12;
-  ctx.globalAlpha = 0.85;
+  ctx.globalAlpha = 0.85 * snowPart;
   for (const f of flakes.slice(0, flakeCount)) {
     f.y = (f.y + (f.speed * frames) / height) % 1;
     const x = f.x * canvas.width + Math.sin(time / 1200 + f.phase) * 14;
@@ -115,7 +117,7 @@ function drawBubbles(time, frames) {
 
     const shine = Math.max(2, b.size / 4);
     const rise = Math.max(0, Math.min(1, (y / canvas.height) * 1.3)); // к верху тают
-    ctx.globalAlpha = BUBBLE_ALPHA * (0.12 + 0.5 * rise);
+    ctx.globalAlpha = BUBBLE_ALPHA * (1 - snowPart) * (0.12 + 0.5 * rise);
     ctx.strokeRect(x, y, b.size, b.size);
     ctx.fillRect(x + 3, y + 3, shine, shine);
   }
@@ -137,10 +139,12 @@ function draw(now) {
   lastTime = now;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = false;
-  if (winter) drawSnow(time, frames);
-  else if (bubblesOn) drawBubbles(time, frames);
+  const step = still ? 1 : (frames * FRAME) / SWITCH_TIME;
+  snowPart = winter ? Math.min(1, snowPart + step) : Math.max(0, snowPart - step);
+  if (bubblesOn && snowPart < 1) drawBubbles(time, frames);
+  if (snowPart > 0) drawSnow(time, frames); // последним: он очищает места под карточками и текстом
   ctx.globalAlpha = 1;
-  if (!still && (winter || bubblesOn)) requestDraw();
+  if (!still && (snowPart > 0 || winter || bubblesOn)) requestDraw();
 }
 
 /* --- Управление --- */

@@ -52,7 +52,7 @@ function renderList() {
           "button",
           { type: "button", className: event.id === selected ? "on" : "", onclick: () => select(event.id) },
           event.title?.trim() || "Без названия",
-          el("small", {}, place(event)),
+          el("small", {}, (event.admin ? "админский, " : "") + place(event)),
         ),
       ),
   );
@@ -63,6 +63,7 @@ function renderForm() {
   $("e-form").hidden = !event;
   if (!event) return;
   $("e-on").checked = event.on !== false;
+  $("e-admin").checked = event.admin === true;
   $("e-start").value = event.start ? toLocalInput(new Date(event.start)) : "";
   $("e-hours").value = event.hours ?? EVENT_HOURS;
   for (const name of TEXT_FIELDS) $(`e-${name}`).value = event[name] ?? "";
@@ -99,6 +100,7 @@ export function initEvent() {
   $("e-new").onclick = addEvent;
   $("e-delete").onclick = removeEvent;
   $("e-on").onchange = () => set("on", $("e-on").checked ? undefined : false);
+  $("e-admin").onchange = () => set("admin", $("e-admin").checked || undefined);
   $("e-start").onchange = () => set("start", $("e-start").value && new Date($("e-start").value).toISOString());
   $("e-hours").oninput = () => set("hours", Number($("e-hours").value) || undefined);
   for (const name of TEXT_FIELDS) $(`e-${name}`).oninput = () => set(name, $(`e-${name}`).value);

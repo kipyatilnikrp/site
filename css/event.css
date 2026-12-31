@@ -59,6 +59,32 @@ h1 {
   border-color: var(--play);
   box-shadow: 0 0 22px color-mix(in srgb, var(--play) 30%, transparent);
 }
+/* ивент от админов: золотой */
+.main.vip {
+  border-color: var(--gold);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.card.vip {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mark {
+  padding: 3px 12px;
+  font-size: 14px;
+  color: #2b1d00;
+  background: var(--gold);
+  border: 1px solid transparent;
+  border-radius: 99px;
+}
+.card .mark {
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
 .event-media {
   display: block;
   max-width: 100%;
@@ -66,11 +92,14 @@ h1 {
   margin: 0 auto 16px;
   border-radius: var(--radius);
 }
-.main .event-media {
+.main img.event-media {
   width: 100%;
-  max-height: min(40vh, 340px); /* чтобы время и координаты были видны без прокрутки */
   object-fit: contain;
   background: #0003;
+}
+.main .event-media,
+.main .clip video {
+  max-height: min(40vh, 340px); /* чтобы время и координаты были видны без прокрутки */
 }
 .step h2 {
   margin: 10px 0 14px;

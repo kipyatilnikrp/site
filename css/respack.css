@@ -43,7 +43,7 @@ code {
     box-shadow 0.15s;
 }
 html:not(.winter) .item {
-  background: #070d1bd9;
+  background: #0c1629d1;
   border: 1px solid #ffffff12;
 }
 .item:hover,
