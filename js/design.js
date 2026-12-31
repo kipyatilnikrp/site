@@ -155,12 +155,12 @@ function applyPicture(layout) {
   setVariable("--logo-size", clamp(layout?.logoSize, 150, 900), "px");
 }
 
-/** IP и ссылка «Играть» задаются на главной, остальные страницы их повторяют. */
-function applySync(home) {
+/** IP и ссылки «Играть», Discord, Telegram задаются на главной, остальные страницы их повторяют. */
+function applySync(home, own) {
   for (const [node, original] of syncDefaults) {
     const { label, href } = home?.items?.[node.dataset.sync] ?? {};
     if (node.dataset.sync === "ip") node.textContent = label || original;
-    else setLink(node, safeHref(href) || original);
+    else setLink(node, safeHref(own?.items?.[node.dataset.item]?.href) || safeHref(href) || original);
   }
 }
 
@@ -191,7 +191,7 @@ export function applyDesign(settings, { urls = {}, previewing = false } = {}) {
   setVariable("--radius", clamp(settings.radius, 0, 30), "px");
   applyItems(layout, urls);
   applyPicture(layout);
-  applySync(settings.layout?.index);
+  applySync(settings.layout?.index, layout);
   applyBanner(settings.banner, previewing);
   fixTextColors();
 }

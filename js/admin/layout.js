@@ -1,9 +1,9 @@
 /* Вкладка «Расположение»: порядок, видимость, цвет и ссылки кнопок, свои кнопки и картинки */
 import { $, el } from "../common.js";
-import { isColor, placement, safeHref } from "../design-rules.js";
+import { isColor, placement } from "../design-rules.js";
 import { addImage, change, getDraft, onDraft } from "./draft.js";
 import { currentPage, highlight, onPreview, pageInfo } from "./preview.js";
-import { run } from "./ui.js";
+import { linkField, run } from "./ui.js";
 
 let opened = null; // id элемента, у которого раскрыты настройки
 let dragged = null;
@@ -71,19 +71,6 @@ function removeItem(id) {
 /* --- Поля --- */
 const field = (title, input) => el("label", {}, el("small", {}, title), input);
 
-function linkField(id, value) {
-  const note = el("small", { className: "warn" });
-  const input = el("input", { value, placeholder: "https://… или build.html" });
-  const check = () =>
-    (note.textContent = input.value && !safeHref(input.value) ? "Такая ссылка работать не будет" : "");
-  input.oninput = () => {
-    check();
-    setField(id, "href", input.value.trim());
-  };
-  check();
-  return el("div", {}, field("Ссылка", input), note);
-}
-
 function filePicker(name, onPath) {
   const input = el("input", { type: "file", accept: "image/*" });
   input.onchange = () => {
@@ -116,7 +103,8 @@ function itemSettings(id, zone) {
     input.oninput = () => setField(id, "label", input.value.trim());
     box.append(field(isPicture ? "Описание картинки" : id === "ip" ? "Адрес сервера" : "Надпись", input));
   }
-  if (item.custom || original.href !== null) box.append(linkField(id, item.href ?? original?.href ?? ""));
+  if (item.custom || original.href !== null)
+    box.append(linkField("Ссылка", item.href ?? original?.href ?? "", (value) => setField(id, "href", value)));
   if (!isPicture && (item.custom || original.button) && id !== "ip") {
     const input = el("input", { type: "color", value: isColor(item.color) ? item.color : "#cdc5e6" });
     input.oninput = () => setField(id, "color", input.value);

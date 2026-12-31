@@ -26,6 +26,7 @@
       <nav>
         <button type="button" data-tab="t-news">Новости</button><button type="button" data-tab="t-color">Цвета</button
         ><button type="button" data-tab="t-layout">Расположение</button
+        ><button type="button" data-tab="t-links">Ссылки</button
         ><button type="button" data-tab="t-look">Картинки и эффекты</button
         ><button type="button" data-tab="t-text">Тексты</button
         ><button type="button" data-tab="t-banner">Объявление</button
@@ -90,6 +91,15 @@
             </div>
             <div id="zones"></div>
             <button type="button" id="resetlayout">Вернуть исходное расположение этой страницы</button>
+          </div>
+          <div class="tab" id="t-links" hidden>
+            <p>
+              <small
+                >Куда ведут кнопки. Пустое поле вернёт исходную ссылку. Кнопки «Играть», Discord и Telegram в гайде
+                повторяют главную. Файлы для скачивания меняются на вкладке «Сборка».</small
+              >
+            </p>
+            <div id="links"></div>
           </div>
           <div class="tab" id="t-look" hidden>
             <div class="card">

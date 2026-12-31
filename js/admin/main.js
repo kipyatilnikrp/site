@@ -5,6 +5,7 @@ import { initColors } from "./colors.js";
 import { canRedo, canUndo, discard, isDirty, loadDraft, onDraft, publish, redo, undo } from "./draft.js";
 import { checkAccess, explain, setToken } from "./github.js";
 import { initLayout } from "./layout.js";
+import { initLinks, loadLinks } from "./links.js";
 import { initLook } from "./look.js";
 import { initPack } from "./pack.js";
 import { initPosts, loadPosts } from "./posts.js";
@@ -15,7 +16,7 @@ import { run, say } from "./ui.js";
 const TOKEN_KEY = "kip-token";
 const CHECK_EVERY = 10_000;
 const CHECK_TIMES = 36; // шесть минут
-const DESIGN_TABS = ["t-color", "t-layout", "t-look", "t-text", "t-banner", "t-backup"];
+const DESIGN_TABS = ["t-color", "t-layout", "t-links", "t-look", "t-text", "t-banner", "t-backup"];
 const PAGE_TABS = ["t-color", "t-layout", "t-text"];
 const tabs = document.querySelectorAll(".tab");
 const tabButtons = document.querySelectorAll("nav button");
@@ -28,6 +29,7 @@ function openTab(id) {
   document.body.classList.toggle("design", DESIGN_TABS.includes(id));
   $("pagebox").hidden = !PAGE_TABS.includes(id);
   if (id === "t-text") loadTexts();
+  if (id === "t-links") loadLinks();
   if (id === "t-backup") loadHistory();
 }
 
@@ -117,6 +119,7 @@ initPack();
 initPreview();
 initColors();
 initLayout();
+initLinks();
 initLook();
 initTexts();
 initBackup();
