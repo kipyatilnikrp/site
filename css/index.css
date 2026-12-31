@@ -131,7 +131,7 @@ html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
   height: 26px;
   color: var(--accent);
 }
-.event.fill :is(svg, .event-time) {
+.event.fill :is(svg, .event-kind, .event-time) {
   color: inherit;
 }
 .event-text {
@@ -142,6 +142,15 @@ html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
   font-size: 16px;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+.event-kind {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 .event-time {
   display: block;
@@ -154,7 +163,7 @@ html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
   border-color: var(--play);
   animation: live 1.8s ease-in-out infinite;
 }
-.event.live:not(.fill) :is(svg, .event-time) {
+.event.live:not(.fill) :is(svg, .event-kind, .event-time) {
   color: color-mix(in srgb, var(--play) 70%, #fff);
 }
 @keyframes live {
@@ -201,10 +210,6 @@ html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-}
-/* плавно только по кнопке: при загрузке страницы сразу нужный вид */
-.fade :is(.frost, .island) {
-  transition: opacity 1s;
 }
 .winter .island.cold {
   opacity: 1;

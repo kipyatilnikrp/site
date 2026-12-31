@@ -3,7 +3,7 @@ import { $, cleanText, loadJson, pageName, storage } from "./common.js";
 import { applyDesign } from "./design.js";
 import { clamp, isImage } from "./design-rules.js";
 import { setBubbles, setSnowAmount, setWinter } from "./effects.js";
-import { applyEvent } from "./event.js";
+import { applyEvents } from "./event.js";
 
 const CACHE_KEY = "kip-site";
 const DEFAULT_SNOW = 90;
@@ -75,7 +75,7 @@ function applySettings(settings, { urls = {}, previewing = false } = {}) {
   setImage("img.island.cold", settings.hero, urls);
   setImage("img.island.warm", settings.heroStd, urls);
   applyDesign(settings, { urls, previewing });
-  applyEvent(settings.event, urls);
+  applyEvents(settings.events, urls);
   applyTexts(settings.texts?.[pageName()]);
 }
 

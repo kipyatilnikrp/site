@@ -71,9 +71,11 @@ export function replaceDraft(settings) {
 export const discard = () => replaceDraft(saved);
 
 /** Запоминает картинку до публикации и возвращает её будущий путь. */
-export async function addImage(file, name) {
-  const path = `custom/${name}-${Date.now()}.png`;
-  images.set(path, { base64: await prepareImage(file, "image/png"), url: URL.createObjectURL(file) });
+export async function addImage(file, name, { photo = false } = {}) {
+  // фотографии в JPEG в несколько раз легче, а логотипам нужна прозрачность из PNG
+  const path = `custom/${name}-${Date.now()}.${photo ? "jpg" : "png"}`;
+  const base64 = await (photo ? prepareImage(file, "image/jpeg", "#12233f") : prepareImage(file, "image/png"));
+  images.set(path, { base64, url: URL.createObjectURL(file) });
   return path;
 }
 

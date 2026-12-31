@@ -42,6 +42,10 @@ code {
     transform 0.15s,
     box-shadow 0.15s;
 }
+html:not(.winter) .item {
+  background: #070d1bd9;
+  border: 1px solid #ffffff12;
+}
 .item:hover,
 .item:focus-visible {
   transform: scale(1.08);

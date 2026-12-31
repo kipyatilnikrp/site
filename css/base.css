@@ -52,6 +52,16 @@ a {
   z-index: 20;
 }
 
+/* переключение снега: вся страница плавно меняется целиком, см. js/effects.js */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.9s;
+  animation-timing-function: ease-in-out;
+}
+
 /* без зимы на фоне мягкое свечение, оно медленно плывёт */
 html:not(.winter, .noaurora)::before {
   content: "";

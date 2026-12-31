@@ -28,7 +28,7 @@
         ><button type="button" data-tab="t-layout">Расположение</button
         ><button type="button" data-tab="t-links">Ссылки</button
         ><button type="button" data-tab="t-look">Картинки и эффекты</button
-        ><button type="button" data-tab="t-text">Тексты</button><button type="button" data-tab="t-event">Ивент</button
+        ><button type="button" data-tab="t-text">Тексты</button><button type="button" data-tab="t-event">Ивенты</button
         ><button type="button" data-tab="t-banner">Объявление</button
         ><button type="button" data-tab="t-pack">Сборка</button><button type="button" data-tab="t-backup">Копии</button>
       </nav>
@@ -134,27 +134,34 @@
             </div>
           </div>
           <div class="tab" id="t-event" hidden>
-            <div class="card">
-              <p>
-                <small
-                  >Кнопка на главной с названием и отсчётом. По нажатию открывается окошко с описанием: выберите выше
-                  страницу «Ивент», чтобы его увидеть.</small
-                >
-              </p>
-              <label><input type="checkbox" id="e-on" /> Показывать ивент</label>
+            <p>
+              <small
+                >Ближайший ивент виден кнопкой на главной, остальные на вкладках внутри окошка. Чтобы увидеть окошко,
+                выберите выше страницу «Ивент».</small
+              >
+            </p>
+            <div id="e-list"></div>
+            <button type="button" id="e-new">＋ Новый ивент</button>
+            <div class="card" id="e-form" hidden>
               <p id="e-status" class="warn" role="status"></p>
               <label><small>Название</small><input id="e-title" maxlength="80" /></label>
               <label><small>Начало (ваше местное время)</small><input type="datetime-local" id="e-start" /></label>
+              <label><small>Ник организатора</small><input id="e-host" maxlength="60" /></label>
               <label
-                ><small>Сколько часов после начала показывать «Идёт прямо сейчас»</small
-                ><input type="number" id="e-hours" min="0.5" max="240" step="0.5"
+                ><small>Координаты</small><input id="e-place" maxlength="80" placeholder="например, X 120, Z −340"
               /></label>
-              <label><small>Описание</small><textarea id="e-text" rows="8"></textarea></label>
               <label
-                ><small>Картинка или видео (видео до 25 МБ)</small
+                ><small>Картинка или видео сверху (видео до 25 МБ)</small
                 ><input type="file" id="e-file" accept="image/*,video/mp4,video/webm,video/quicktime"
               /></label>
               <button type="button" id="e-nomedia" hidden>Убрать картинку или видео</button>
+              <label><small>Подробности</small><textarea id="e-text" rows="8"></textarea></label>
+              <label
+                ><small>Сколько часов он идёт (потом уходит в «Прошедшие»)</small
+                ><input type="number" id="e-hours" min="0.5" max="240" step="0.5"
+              /></label>
+              <label><input type="checkbox" id="e-on" /> Показывать на сайте</label>
+              <button type="button" id="e-delete">Удалить этот ивент</button>
             </div>
           </div>
           <div class="tab" id="t-banner" hidden>

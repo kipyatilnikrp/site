@@ -153,6 +153,13 @@ export function setWinter(on, { remember = true } = {}) {
   layoutChanged();
 }
 
+/** Меняет вид страницы плавно, если браузер это умеет. */
+function smoothly(change) {
+  if (still || !document.startViewTransition) return change();
+  const { ready, finished } = document.startViewTransition(change);
+  for (const promise of [ready, finished]) promise.catch(() => {}); // кнопку нажали ещё раз
+}
+
 export function setSnowAmount(count) {
   flakeCount = Math.min(count, MAX_FLAKES);
   requestDraw();
@@ -192,13 +199,14 @@ export function startEffects() {
   });
   // снег переключили во вкладке или в другом окне
   addEventListener("storage", (e) => {
-    if (e.key === MODE_KEY && !modeButton?.hidden) setWinter(e.newValue !== "std", { remember: false });
+    if (e.key !== MODE_KEY || modeButton?.hidden) return;
+    const change = () => setWinter(e.newValue !== "std", { remember: false });
+    if (paused)
+      change(); // страница под вкладкой не видна
+    else smoothly(change);
   });
   if (modeButton) {
-    modeButton.onclick = () => {
-      document.documentElement.classList.add("fade");
-      setWinter(!winter);
-    };
+    modeButton.onclick = () => smoothly(() => setWinter(!winter));
   }
   resize();
   setWinter(winter);

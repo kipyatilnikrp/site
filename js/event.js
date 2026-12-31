@@ -1,21 +1,28 @@
-/* Ивент из админ-панели: кнопка с обратным отсчётом на главной и страница event.html */
+/* Ивенты из админ-панели: кнопка с обратным отсчётом на главной и страница event.html */
 import { $, el, textWithLinks } from "./common.js";
-import { eventState, isImage, isVideo } from "./design-rules.js";
+import { eventState, isImage, isVideo, sortEvents } from "./design-rules.js";
 
 const TICK = 1000;
-const dateFormat = new Intl.DateTimeFormat("ru-RU", {
+const fullDate = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "long",
   weekday: "long",
   hour: "2-digit",
   minute: "2-digit",
 });
+const shortDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+const TABS = ["main", "soon", "past"];
 const button = document.querySelector("[data-item=event]");
-const page = $("event");
-let event = null;
+const page = $("events");
+
+let events = [];
+let urls = {};
 let buttonHidden = false; // кнопку скрыли на вкладке «Расположение»
 let timer = 0;
-let shownMedia = null;
+let drawn = ""; // что сейчас нарисовано на странице: перерисовываем, только когда это изменилось
+let chosenTab = null; // вкладка, которую выбрал посетитель
+const opened = new Set(); // раскрытые карточки
+const mediaNodes = new Map(); // адрес -> узел: чтобы видео не начиналось заново
 
 /** 183000 → «3 мин 3 с»: две самые крупные единицы. */
 function duration(ms) {
@@ -34,59 +41,163 @@ function duration(ms) {
     .join(" ");
 }
 
-const timeText = ({ phase, left }) => (phase === "live" ? "Идёт прямо сейчас" : `Начало через ${duration(left)}`);
+function timeText(event) {
+  const state = eventState(event);
+  if (state?.phase === "live") return "Идёт прямо сейчас";
+  return state?.phase === "soon" ? `Начало через ${duration(state.left)}` : "Уже прошёл";
+}
 
 function setText(node, text) {
   if (node.textContent !== text) node.textContent = text;
 }
 
-function updateButton(state) {
-  button.hidden = buttonHidden || !state;
-  if (!state) return;
-  button.classList.toggle("live", state.phase === "live");
+/* --- Кнопка на главной --- */
+function updateButton(event) {
+  button.hidden = buttonHidden || !event;
+  if (!event) return;
+  button.classList.toggle("live", eventState(event).phase === "live");
   setText(button.querySelector(".event-title"), event.title);
-  setText(button.querySelector(".event-time"), timeText(state));
+  setText(button.querySelector(".event-time"), timeText(event));
 }
 
-function updatePage(state) {
-  page.hidden = !state;
-  $("event-none").hidden = Boolean(state);
-  if (!state) return;
-  page.classList.toggle("live", state.phase === "live");
-  setText($("event-title"), event.title);
-  setText($("event-time"), timeText(state));
-  setText($("event-date"), `${dateFormat.format(new Date(event.start))} по вашему времени`);
-}
+/* --- Страница --- */
+const mediaSrc = ({ media }) => (isImage(media) ? (urls[media] ?? media) : "");
 
-function tick() {
-  const state = eventState(event);
-  if (button) updateButton(state);
-  if (page) updatePage(state);
-  if (!state) clearInterval(timer);
-}
-
-/** Картинку или видео ставим заново, только если файл другой: иначе видео прерывалось бы. */
-function showMedia(path, urls) {
-  const src = isImage(path) ? (urls[path] ?? path) : "";
-  if (src === shownMedia) return;
-  shownMedia = src;
-  if (!src) return $("event-media").replaceChildren();
-  $("event-media").replaceChildren(
-    isVideo(path)
+function mediaNode(event) {
+  const src = mediaSrc(event);
+  if (!src) return "";
+  if (!mediaNodes.has(src)) {
+    const node = isVideo(event.media)
       ? el("video", { src, controls: true, playsInline: true, preload: "metadata" })
-      : el("img", { src, alt: "" }),
+      : el("img", { src, alt: "" });
+    node.classList.add("event-media");
+    mediaNodes.set(src, node);
+  }
+  return mediaNodes.get(src);
+}
+
+/** Когда, кто проводит и где: то, что ищут в первую очередь. */
+function infoList(event) {
+  const rows = [
+    ["Когда", fullDate.format(new Date(event.start)), "по вашему времени"],
+    ["Организатор", event.host],
+    ["Координаты", event.place],
+  ];
+  return el(
+    "dl",
+    { className: "info" },
+    ...rows
+      .filter(([, value]) => String(value ?? "").trim())
+      .map(([name, value, note]) =>
+        el("div", {}, el("dt", {}, name), el("dd", {}, value, ...(note ? [el("small", {}, note)] : []))),
+      ),
   );
 }
 
-/** Вызывать после applyDesign: он показывает и прячет кнопки по настройкам. */
-export function applyEvent(settings, urls) {
-  if (!button && !page) return;
-  event = settings ?? null;
-  buttonHidden = button?.hidden ?? false;
-  if (page) {
-    showMedia(event?.media, urls);
-    $("event-text").replaceChildren(textWithLinks(String(event?.text ?? "")));
+function details(event) {
+  const text = String(event.text ?? "").trim();
+  return text ? [el("h3", {}, "Подробности"), textWithLinks(text)] : [];
+}
+
+function countdown(event) {
+  const node = el("b", { className: "countdown" }, timeText(event));
+  node.dataset.event = event.id;
+  return node;
+}
+
+function mainEvent(event) {
+  return el(
+    "article",
+    { className: `step main${eventState(event).phase === "live" ? " live" : ""}` },
+    mediaNode(event),
+    countdown(event),
+    el("h2", {}, event.title),
+    infoList(event),
+    ...details(event),
+  );
+}
+
+/** Строка списка: раскрывается по нажатию, картинку и видео загружаем только тогда. */
+function listedEvent(event, isPast) {
+  const body = el("div", { className: "body" });
+  const card = el(
+    "details",
+    { className: `step card${isPast ? " past" : ""}` },
+    el(
+      "summary",
+      {},
+      el("b", {}, event.title),
+      isPast ? el("span", {}, shortDate.format(new Date(event.start))) : countdown(event),
+    ),
+    body,
+  );
+  const fill = () => {
+    if (card.open) opened.add(event.id);
+    else opened.delete(event.id);
+    if (card.open && !body.childElementCount) body.append(mediaNode(event), infoList(event), ...details(event));
+  };
+  card.ontoggle = fill;
+  if (opened.has(event.id)) {
+    card.open = true;
+    fill();
   }
+  return card;
+}
+
+function showTab(lists) {
+  const tab = lists[chosenTab]?.length ? chosenTab : TABS.find((name) => lists[name].length);
+  const buttons = [...document.querySelectorAll("[data-events]")];
+  for (const node of buttons) {
+    const { events: name } = node.dataset;
+    node.hidden = !lists[name].length;
+    node.setAttribute("aria-pressed", String(name === tab));
+    const count = node.querySelector("i");
+    if (count) setText(count, String(lists[name].length));
+  }
+  // одна вкладка ничего не переключает
+  $("event-tabs").hidden = buttons.filter((node) => !node.hidden).length < 2 && tab === "main";
+  $("event-none").hidden = Boolean(tab);
+  for (const name of TABS) $(`events-${name}`).hidden = name !== tab;
+}
+
+function updatePage(sorted) {
+  const lists = { ...sorted, main: sorted.main ? [sorted.main] : [] };
+  const live = sorted.main && eventState(sorted.main).phase;
+  const now = JSON.stringify([live, lists, Object.values(lists).flat().map(mediaSrc)]);
+  if (now !== drawn) {
+    drawn = now;
+    $("events-main").replaceChildren(...lists.main.map(mainEvent));
+    $("events-soon").replaceChildren(...lists.soon.map((event) => listedEvent(event, false)));
+    $("events-past").replaceChildren(...lists.past.map((event) => listedEvent(event, true)));
+    setText($("tab-main"), live === "live" ? "Идёт сейчас" : "Ближайший");
+    showTab(lists);
+  }
+  for (const node of page.querySelectorAll(".countdown")) {
+    setText(node, timeText(events.find((event) => event.id === node.dataset.event)));
+  }
+}
+
+function tick() {
+  const sorted = sortEvents(events);
+  if (button) updateButton(sorted.main);
+  if (page) updatePage(sorted);
+  if (!sorted.main) clearInterval(timer);
+}
+
+for (const node of document.querySelectorAll("[data-events]")) {
+  node.onclick = () => {
+    chosenTab = node.dataset.events;
+    drawn = "";
+    tick();
+  };
+}
+
+/** Вызывать после applyDesign: он показывает и прячет кнопки по настройкам. */
+export function applyEvents(list, newUrls) {
+  if (!button && !page) return;
+  events = Array.isArray(list) ? list : [];
+  urls = newUrls;
+  buttonHidden = button?.hidden ?? false;
   clearInterval(timer);
   timer = setInterval(tick, TICK);
   tick();

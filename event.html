@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Кипятильник — ивент</title>
+    <title>Кипятильник — ивенты</title>
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/event.css" />
     <script type="module" src="js/site.js"></script>
@@ -16,13 +16,18 @@
       </div>
       <button class="b" id="mode" type="button"></button>
     </div>
-    <main id="event" hidden>
-      <h1 id="event-title"></h1>
-      <p class="when"><b id="event-time"></b><span id="event-date"></span></p>
-      <div id="event-media"></div>
-      <div id="event-text" class="step"></div>
+    <main id="events">
+      <h1>Ивенты</h1>
+      <div id="event-tabs" hidden>
+        <button type="button" data-events="main" id="tab-main">Ближайший</button>
+        <button type="button" data-events="soon">Будущие <i></i></button>
+        <button type="button" data-events="past">Прошедшие <i></i></button>
+      </div>
+      <div id="events-main"></div>
+      <div id="events-soon" hidden></div>
+      <div id="events-past" hidden></div>
+      <p id="event-none" hidden>Сейчас ивентов нет. О новых расскажем здесь и в новостях.</p>
     </main>
-    <p id="event-none" hidden>Сейчас ивентов нет. О новых расскажем здесь и в новостях.</p>
     <div class="zone" data-zone="bottom" data-title="Кнопки под описанием" data-buttons></div>
   </body>
 </html>

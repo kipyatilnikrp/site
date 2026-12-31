@@ -311,3 +311,18 @@ footer {
 #pagebox {
   padding: 8px 16px;
 }
+
+/* ивенты */
+#e-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#e-list small {
+  flex: none;
+}
+#e-list .on {
+  border-color: var(--accent);
+}
