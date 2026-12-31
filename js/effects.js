@@ -194,7 +194,12 @@ export function startEffects() {
   addEventListener("storage", (e) => {
     if (e.key === MODE_KEY && !modeButton?.hidden) setWinter(e.newValue !== "std", { remember: false });
   });
-  if (modeButton) modeButton.onclick = () => setWinter(!winter);
+  if (modeButton) {
+    modeButton.onclick = () => {
+      document.documentElement.classList.add("fade");
+      setWinter(!winter);
+    };
+  }
   resize();
   setWinter(winter);
 }

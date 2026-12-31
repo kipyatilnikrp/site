@@ -12,7 +12,25 @@
   <body>
     <canvas id="fx" aria-hidden="true"></canvas>
     <nav>
-      <button class="b" id="mode" type="button"></button>
+      <div class="corner">
+        <div class="zone" data-zone="event" data-title="Ивент" data-buttons>
+          <a class="b event" data-item="event" data-title="Кнопка ивента" href="event.html" hidden
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"
+              /></svg
+            ><span class="event-text"><b class="event-title"></b><small class="event-time"></small></span
+          ></a>
+        </div>
+        <button class="b" id="mode" type="button"></button>
+      </div>
       <div class="zone" data-zone="top" data-title="Меню сверху" data-buttons>
         <a class="b" id="newsbtn" data-item="news" href="news.html"
           ><svg
@@ -94,22 +112,6 @@
               <path d="M2 11 22 3l-4 18-6-5-3 3v-5l9-8-11 7z" /></svg
             ><span data-label>Telegram</span></a
           >
-        </div>
-        <div class="zone" data-item="events" data-zone="event" data-title="Ивент" data-buttons>
-          <a class="b event" data-item="event" data-title="Кнопка ивента" href="event.html" hidden
-            ><svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"
-              /></svg
-            ><span class="event-text"><b class="event-title"></b><small class="event-time"></small></span
-          ></a>
         </div>
       </section>
       <section class="stage">
