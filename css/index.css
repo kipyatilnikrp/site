@@ -105,6 +105,62 @@ h1:not(:last-child) {
   gap: 14px;
   justify-content: center;
 }
+/* кнопка ивента: название главное, время под ним спокойнее */
+.zone[data-zone="event"] {
+  justify-content: center;
+}
+html:not(.editing) .zone[data-zone="event"]:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.event {
+  gap: 14px;
+  max-width: 100%;
+  padding: 10px 22px 10px 16px;
+  text-align: left;
+}
+.event svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.event.fill :is(svg, .event-time) {
+  color: inherit;
+}
+.event-text {
+  min-width: 0;
+}
+.event-title {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.event-time {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.event.live {
+  border-color: var(--play);
+  animation: live 1.8s ease-in-out infinite;
+}
+.event.live:not(.fill) :is(svg, .event-time) {
+  color: color-mix(in srgb, var(--play) 70%, #fff);
+}
+@keyframes live {
+  from,
+  to {
+    box-shadow:
+      0 0 0 1px var(--play),
+      0 0 8px color-mix(in srgb, var(--play) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px var(--play),
+      0 0 26px color-mix(in srgb, var(--play) 65%, transparent);
+  }
+}
+
 .zone[data-zone="pic"] {
   justify-content: center;
   margin-top: 14px;
@@ -127,6 +183,23 @@ h1:not(:last-child) {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 0 10px #6dff9026);
+}
+/* зимний островок лежит поверх обычного, переключаются плавно, как название */
+.island.cold {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.island {
+  transition: opacity 1s;
+}
+.winter .island.cold {
+  opacity: 1;
+}
+.winter .island.warm {
+  opacity: 0;
 }
 .glow {
   position: absolute;
@@ -297,6 +370,7 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .isle,
+  .event.live,
   .glow {
     animation: none;
   }

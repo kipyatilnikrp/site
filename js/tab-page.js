@@ -1,7 +1,7 @@
 /* Страница, открытая вкладкой или окошком поверх главной (см. tabs.js): ссылки передаёт главной */
 import { pageName } from "./common.js";
 
-const PAGES = ["index", "news", "respack", "build", "guide"];
+const PAGES = ["index", "news", "respack", "build", "guide", "event"];
 const mode = { "?tab": "tab", "?window": "window" }[location.search];
 const inside = parent !== window && Boolean(mode);
 const send = (message) => parent.postMessage(message, location.origin);

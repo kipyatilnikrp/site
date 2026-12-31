@@ -21,6 +21,20 @@ export const isColor = (value) => /^#[0-9a-f]{6}$/i.test(value ?? "");
 /** Своя картинка: только файл из папки custom/. */
 export const isImage = (value) => /^custom\/[\w.-]+$/.test(value ?? "");
 
+export const isVideo = (path) => /\.(mp4|webm|mov)$/i.test(path ?? "");
+
+/** Сколько часов после начала ивент считается идущим, если не указано другое. */
+export const EVENT_HOURS = 2;
+
+/** Что сейчас с ивентом: { phase: "soon" | "live", left, end }. null, если показывать нечего. */
+export function eventState(event, now = Date.now()) {
+  const start = Date.parse(event?.start ?? "");
+  if (!event?.on || !String(event.title ?? "").trim() || Number.isNaN(start)) return null;
+  const end = start + (clamp(event.hours, 0.1, 240) ?? EVENT_HOURS) * 3600e3;
+  if (now >= end) return null;
+  return now < start ? { phase: "soon", left: start - now, end } : { phase: "live", left: end - now, end };
+}
+
 /** Возвращает адрес, если по нему можно безопасно перейти, иначе пустую строку. */
 export function safeHref(value) {
   if (typeof value !== "string" || !value.trim()) return "";

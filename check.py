@@ -46,9 +46,10 @@ def check_posts():
     for post in load("posts.json", list):
         if not post.get("id") or not post.get("date"):
             errors.append(f"posts.json: у новости {post.get('id', '?')} нет id или даты")
-        for image in post.get("images", []):
+        video = post.get("video")
+        for image in post.get("images", []) + ([video] if video else []):
             if not os.path.isfile(image):  # новость без картинки читаема, публикацию не держим
-                print(f"Внимание: у новости {post.get('id')} нет картинки {image}")
+                print(f"Внимание: у новости {post.get('id')} нет файла {image}")
 
 
 def check_mods():
@@ -64,7 +65,7 @@ def check_settings():
         text = json.dumps(load("site.json", dict))
         for image in sorted(set(re.findall(r'"(custom/[\w.-]+)"', text))):
             if not os.path.isfile(image):  # сайт откроется и без неё, публикацию не держим
-                print(f"Внимание: в site.json указана картинка {image}, но файла нет")
+                print(f"Внимание: в site.json указан файл {image}, но файла нет")
 
 
 for check in (check_items, check_posts, check_mods, check_settings):

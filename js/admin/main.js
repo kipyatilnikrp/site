@@ -3,6 +3,7 @@ import { $, loadJson, storage } from "../common.js";
 import { initBackup, loadHistory } from "./backup.js";
 import { initColors } from "./colors.js";
 import { canRedo, canUndo, discard, isDirty, loadDraft, onDraft, publish, redo, undo } from "./draft.js";
+import { initEvent } from "./event.js";
 import { checkAccess, explain, setToken } from "./github.js";
 import { initLayout } from "./layout.js";
 import { initLinks, loadLinks } from "./links.js";
@@ -16,8 +17,8 @@ import { run, say } from "./ui.js";
 const TOKEN_KEY = "kip-token";
 const CHECK_EVERY = 10_000;
 const CHECK_TIMES = 36; // шесть минут
-const DESIGN_TABS = ["t-color", "t-layout", "t-links", "t-look", "t-text", "t-banner", "t-backup"];
-const PAGE_TABS = ["t-color", "t-layout", "t-text"];
+const DESIGN_TABS = ["t-color", "t-layout", "t-links", "t-look", "t-text", "t-event", "t-banner", "t-backup"];
+const PAGE_TABS = ["t-color", "t-layout", "t-text", "t-event"];
 const tabs = document.querySelectorAll(".tab");
 const tabButtons = document.querySelectorAll("nav button");
 let currentTab = "t-news";
@@ -122,6 +123,7 @@ initLayout();
 initLinks();
 initLook();
 initTexts();
+initEvent();
 initBackup();
 initBar();
 

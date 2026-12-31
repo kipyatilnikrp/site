@@ -1,5 +1,5 @@
 /* Фон страницы. Зимой снег поверх всего, иначе пузыри кипящей воды позади.
-   На страницах с <body data-nobubbles> пузырей нет. */
+   На страницах с <body data-calm> пузырей меньше и они бледнее: там много текста. */
 import { $, storage } from "./common.js";
 
 const MODE_KEY = "kip-mode"; // "snow" или "std"
@@ -11,7 +11,7 @@ const canvas = $("fx");
 const ctx = canvas.getContext("2d");
 const modeButton = $("mode");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const bubblesAllowed = !document.body.hasAttribute("data-nobubbles");
+const calm = document.body.hasAttribute("data-calm");
 const mouse = { x: -999, y: -999 };
 let winter = storage.get(MODE_KEY) !== "std";
 
@@ -88,7 +88,9 @@ function drawSnow(time, frames) {
 }
 
 /* --- Пузыри --- */
-const bubbles = Array.from({ length: 46 }, () => ({
+const BUBBLE_ALPHA = calm ? 0.55 : 1;
+let bubblesOn = true;
+const bubbles = Array.from({ length: calm ? 28 : 46 }, () => ({
   x: Math.random(),
   y: Math.random(),
   speed: 0.5 + Math.random() * 1.4,
@@ -101,20 +103,19 @@ function drawBubbles(time, frames) {
   ctx.strokeStyle = "#8fd8ff";
   ctx.fillStyle = "#d9f4ff";
   ctx.lineWidth = 2;
+  const height = canvas.height + 40;
   for (const b of bubbles) {
-    b.y -= (b.speed * frames) / canvas.height;
-    if (b.y < -0.05) {
-      b.y = 1.05;
-      b.x = Math.random();
-    }
+    b.y = (b.y - (b.speed * frames) / height + 1) % 1;
     const x = b.x * canvas.width + Math.sin(time / 500 + b.phase) * 6 + b.push;
-    const y = b.y * canvas.height;
+    // как и снежинки, прокручиваются вместе со страницей
+    const y = ((((b.y * height - scrollY) % height) + height) % height) - 20;
     const distance = Math.hypot(x - mouse.x, y - mouse.y);
     if (distance < PUSH_RADIUS) b.push += (x < mouse.x ? -1 : 1) * (PUSH_RADIUS - distance) * 0.03 * frames;
     b.push *= 0.95 ** frames;
 
     const shine = Math.max(2, b.size / 4);
-    ctx.globalAlpha = 0.12 + 0.5 * Math.max(0, Math.min(1, b.y * 1.3)); // к верху тают
+    const rise = Math.max(0, Math.min(1, (y / canvas.height) * 1.3)); // к верху тают
+    ctx.globalAlpha = BUBBLE_ALPHA * (0.12 + 0.5 * rise);
     ctx.strokeRect(x, y, b.size, b.size);
     ctx.fillRect(x + 3, y + 3, shine, shine);
   }
@@ -137,9 +138,9 @@ function draw(now) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = false;
   if (winter) drawSnow(time, frames);
-  else if (bubblesAllowed) drawBubbles(time, frames);
+  else if (bubblesOn) drawBubbles(time, frames);
   ctx.globalAlpha = 1;
-  if (!still && (winter || bubblesAllowed)) requestDraw();
+  if (!still && (winter || bubblesOn)) requestDraw();
 }
 
 /* --- Управление --- */
@@ -154,6 +155,11 @@ export function setWinter(on, { remember = true } = {}) {
 
 export function setSnowAmount(count) {
   flakeCount = Math.min(count, MAX_FLAKES);
+  requestDraw();
+}
+
+export function setBubbles(on) {
+  bubblesOn = on;
   requestDraw();
 }
 

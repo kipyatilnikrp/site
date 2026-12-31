@@ -28,7 +28,7 @@
         ><button type="button" data-tab="t-layout">Расположение</button
         ><button type="button" data-tab="t-links">Ссылки</button
         ><button type="button" data-tab="t-look">Картинки и эффекты</button
-        ><button type="button" data-tab="t-text">Тексты</button
+        ><button type="button" data-tab="t-text">Тексты</button><button type="button" data-tab="t-event">Ивент</button
         ><button type="button" data-tab="t-banner">Объявление</button
         ><button type="button" data-tab="t-pack">Сборка</button><button type="button" data-tab="t-backup">Копии</button>
       </nav>
@@ -42,13 +42,17 @@
               <option value="news">Новости</option>
               <option value="build">Сборка</option>
               <option value="respack">Ресурспак</option>
+              <option value="event">Ивент</option>
             </select></label
           >
           <div class="tab" id="t-news">
             <form class="card" id="form">
               <b id="title">Новый пост</b><textarea id="text" rows="6" placeholder="Текст новости"></textarea>
-              <input id="photo" type="file" accept="image/*" /><label
-                ><small>Когда опубликовать (пусто — сейчас)</small><input id="when" type="datetime-local" /></label
+              <label><small>Картинка</small><input id="photo" type="file" accept="image/*" /></label
+              ><label
+                ><small>Видео (MP4, WebM или MOV, до 25 МБ)</small
+                ><input id="video" type="file" accept="video/mp4,video/webm,video/quicktime" /></label
+              ><label><small>Когда опубликовать (пусто — сейчас)</small><input id="when" type="datetime-local" /></label
               ><button class="main" id="send">Опубликовать</button
               ><button type="button" id="cancel" hidden>Отменить изменение</button>
             </form>
@@ -105,9 +109,12 @@
             <div class="card">
               <label><input type="checkbox" id="winter" /> Зимнее оформление (снег, морозное название)</label>
               <label><input type="checkbox" id="glow" /> Свечение вокруг картинки</label>
+              <label><input type="checkbox" id="aurora" /> Свечение на фоне (видно, когда снег убран)</label>
+              <label><input type="checkbox" id="bubbles" /> Пузырьки на всех страницах (когда снег убран)</label>
               <label><small>Сколько снега</small><input type="range" id="snow" min="0" max="250" step="10" /></label>
               <label><small>Скругление кнопок</small><input type="range" id="radius" min="0" max="30" /></label>
-              <label><small>Картинка с островком</small><input type="file" id="f-hero" accept="image/*" /></label>
+              <label><small>Островок зимой</small><input type="file" id="f-hero" accept="image/*" /></label>
+              <label><small>Островок без зимы</small><input type="file" id="f-heroStd" accept="image/*" /></label>
               <label
                 ><small>Название «Кипятильник», обычное (PNG с прозрачным фоном)</small
                 ><input type="file" id="f-logo" accept="image/*"
@@ -124,6 +131,30 @@
               >
               <input type="search" id="textsearch" placeholder="Найти текст" />
               <div id="texts"></div>
+            </div>
+          </div>
+          <div class="tab" id="t-event" hidden>
+            <div class="card">
+              <p>
+                <small
+                  >Кнопка на главной с названием и отсчётом. По нажатию открывается окошко с описанием: выберите выше
+                  страницу «Ивент», чтобы его увидеть.</small
+                >
+              </p>
+              <label><input type="checkbox" id="e-on" /> Показывать ивент</label>
+              <p id="e-status" class="warn" role="status"></p>
+              <label><small>Название</small><input id="e-title" maxlength="80" /></label>
+              <label><small>Начало (ваше местное время)</small><input type="datetime-local" id="e-start" /></label>
+              <label
+                ><small>Сколько часов после начала показывать «Идёт прямо сейчас»</small
+                ><input type="number" id="e-hours" min="0.5" max="240" step="0.5"
+              /></label>
+              <label><small>Описание</small><textarea id="e-text" rows="8"></textarea></label>
+              <label
+                ><small>Картинка или видео (видео до 25 МБ)</small
+                ><input type="file" id="e-file" accept="image/*,video/mp4,video/webm,video/quicktime"
+              /></label>
+              <button type="button" id="e-nomedia" hidden>Убрать картинку или видео</button>
             </div>
           </div>
           <div class="tab" id="t-banner" hidden>

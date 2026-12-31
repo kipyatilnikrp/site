@@ -46,6 +46,14 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
+export const externalLink = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
+
+/** Обычный текст, в котором адреса становятся ссылками. */
+export function textWithLinks(text) {
+  const parts = text.split(/(https?:\/\/\S+)/); // нечётные части: адреса
+  return el("div", { className: "text" }, ...parts.map((part, i) => (i % 2 ? externalLink(part, part) : part)));
+}
+
 /* Новости: news.json из Telegram и posts.json из админ-панели */
 const SEEN_KEY = "kip-news-time";
 
