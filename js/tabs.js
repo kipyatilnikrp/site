@@ -3,6 +3,7 @@
    Со стороны самой страницы этим занимается tab-page.js. */
 import { el } from "./common.js";
 import { pauseEffects } from "./effects.js";
+import { inTelegram } from "./telegram.js";
 
 const TABS = ["news", "respack", "build"];
 const WINDOWS = ["guide", "event"];
@@ -295,7 +296,8 @@ function followHistory(animated) {
 }
 
 export function startTabs() {
-  if (parent !== window) return; // в предпросмотре админки вкладки не открываем
+  // в предпросмотре админки вкладки не открываем; веб-версия Telegram тоже показывает сайт во фрейме
+  if (parent !== window && !inTelegram) return;
   addEventListener("click", (e) => {
     const link = e.target.closest("a[href]");
     if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
